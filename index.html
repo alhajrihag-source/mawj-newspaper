@@ -1057,15 +1057,7 @@
         el.textContent = '🕒 توقيت شرق كندا (ET - America/Toronto)';
       }
     }
-    updateCanadaTime();
-    setInterval(updateCanadaTime, 1000);
-
-    function filterSection(category, btn) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.filterable-section').forEach(sec => {
-        sec.classList.toggle('hidden', !(category === 'all' || sec.dataset.category === category));
-      });
+    
     }
 
     function searchNews() {
