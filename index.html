@@ -1058,30 +1058,7 @@
       }
     }
     
-    }
-
-    : 0: flex;
-    align-items: center;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    z-index: 2;
-  }
-  .ticker-content {
-    white-space: nowrap;
-    color: #fca5a5;
-    font-size: 0.88rem;
-    font-weight: 600;
-    padding-right: 16px;
-    animation: tickerScroll 35s linear infinite;
-  }
-  @keyframes tickerScroll {
-    0% { transform: translateX(-20%); }
-    100% { transform: translateX(100%); }
-  }
-  .nav-bar {
-    background: var(--navy-main);
-    padding: 10px 5%;
-    border-bottom: 1px solid var(--border-color);
+    -color);
   }
   .nav-inner {
     max-width: 1280px;
@@ -1089,34 +1066,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .nav-links {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    max-width: 100%;
-  }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-btn {
-    background: rgba(255,255,255,0.06);
-    color: #e2e8f0;
-    border: 1px solid transparent;
-    padding: 6px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .nav-btn.active, .nav-btn:hover { background: var(--gold-main); color: #071124; }
-  .search-input {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid var(--gold-dim);
-    color: #fff;
+   : #fff;
     padding: 6px 12px;
     border-radius: 8px;
     font-family: 'Cairo', sans-serif;
@@ -1124,35 +1074,7 @@
     min-width: 210px;
   }
   .container { max-width: 1280px; margin: 28px auto; padding: 0 5%; }
-  .editorial-grid {
-    display: grid;
-    grid-template-columns: 2.1fr 1fr;
-    gap: 22px;
-    margin-bottom: 34px;
-  }
-  @media (max-width: 900px) { .editorial-grid { grid-template-columns: 1fr; } }
-  .editorial-card {
-    background: var(--navy-card);
-    border: 1px solid var(--border-color);
-    border-right: 5px solid var(--gold-main);
-    border-radius: 14px;
-    padding: 24px;
-  }
-  .section-tag {
-    display: inline-block;
-    background: rgba(212,175,55,0.15);
-    color: var(--gold-main);
-    border: 1px solid var(--gold-main);
-    padding: 2px 10px;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 800;
-    margin-bottom: 10px;
-  }
-  .editorial-card h2 { font-size: 1.65rem; color: var(--gold-main); margin-bottom: 14px; font-weight: 900; }
-  .editorial-card p { margin-bottom: 14px; font-size: 1rem; text-align: justify; }
-  .signature {
-    margin-top: 16px;
+  .-tat-top: 16px;
     padding-top: 12px;
     border-top: 1px dashed var(--border-color);
     font-weight: 800;
@@ -1275,19 +1197,7 @@
   }
   .sport-box h3 { color: var(--gold-main); font-size: 1.05rem; margin-bottom: 10px; font-weight: 800; }
   .sport-list { list-style: none; margin-bottom: 10px; font-size: 0.9rem; }
-  .sport-list li { padding: 5px 0; border-bottom: 1px dashed var(--border-color); }
-  .summary-box {
-    background: linear-gradient(135deg, #0c1b36 0%, #14284e 100%);
-    border: 1px solid var(--gold-main); border-radius: 14px;
-    padding: 22px; color: #f1f5f9; margin-bottom: 30px;
-  }
-  .summary-box h2 { color: var(--gold-main); font-size: 1.38rem; margin-bottom: 12px; font-weight: 900; }
-  .summary-box p { margin-bottom: 10px; font-size: 0.96rem; }
-  footer {
-    background: #040b18; color: #cbd5e1; padding: 28px 5% 20px;
-    border-top: 3px solid var(--gold-main); text-align: center;
-  }
-  .hidden { display: none !important; }
+  .sport-list li { padding: 5px 0; border-bottom: 1px dashed var(--border
 </style>
 </head>
 <body>
