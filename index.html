@@ -1,20 +1,1082 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>صحيفة الموج | AL-MAWJ PRESS - العدد 026</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy-dark: #071124;
-    --navy-main: #0c1b36;
-    --navy-card: #122447;
-    --gold-main: #d4af37;
-    --gold-light: #f3d06b;
-    --gold-dim: rgba(212, 175, 55, 0.25);
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صحيفة الموج | AL-MAWJ PRESS - العدد 034</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #071124;
+      --navy-main: #0c1b36;
+      --navy-card: #122447;
+      --gold-main: #d4af37;
+      --gold-light: #f3d06b;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --bg-body: #071124;
+      --border-color: rgba(212, 175, 55, 0.25);
+      --accent-red: #ef4444;
+    }
+
+    body.light-mode {
+      --bg-body: #f8fafc;
+      --navy-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.78;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .top-bar {
+      background: #040b18;
+      color: #e2e8f0;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--gold-dim);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .canada-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 700;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--gold-main);
+      color: var(--gold-main);
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .theme-btn:hover {
+      background: var(--gold-main);
+      color: #071124;
+    }
+
+    header.main-header {
+      background: linear-gradient(135deg, #071124 0%, #0f2347 100%);
+      padding: 24px 5%;
+      border-bottom: 3px solid var(--gold-main);
+      color: #fff;
+    }
+
+    .header-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-wrapper {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-titles h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold-main);
+      line-height: 1.2;
+    }
+
+    .en-name {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: #cbd5e1;
+      font-weight: 700;
+      display: block;
+    }
+
+    .slogan {
+      font-size: 0.92rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .edition-box {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-dim);
+      font-size: 0.88rem;
+    }
+
+    .edition-box strong {
+      color: var(--gold-main);
+    }
+
+    .ticker-wrap {
+      background: #1a0b12;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.4);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 38px;
+    }
+
+    .ticker-label {
+      background: var(--accent-red);
+      color: #fff;
+      font-weight: 800;
+      padding: 0 16px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .ticker-content {
+      white-space: nowrap;
+      color: #fca5a5;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding-right: 16px;
+      animation: tickerScroll 38s linear infinite;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(-20%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .nav-bar {
+      background: var(--navy-main);
+      padding: 10px 5%;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: var(--gold-main);
+      color: #071124;
+    }
+
+    .search-input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--gold-dim);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.86rem;
+      min-width: 210px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 28px auto;
+      padding: 0 5%;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+
+    @media (max-width: 900px) {
+      .editorial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editorial-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-right: 5px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-main);
+      border: 1px solid var(--gold-main);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .editorial-card h2 {
+      font-size: 1.65rem;
+      color: var(--gold-main);
+      margin-bottom: 14px;
+      font-weight: 900;
+    }
+
+    .editorial-card p {
+      margin-bottom: 14px;
+      font-size: 1rem;
+      text-align: justify;
+    }
+
+    .signature {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      font-weight: 800;
+      color: var(--gold-main);
+    }
+
+    .anchor-card {
+      background: linear-gradient(160deg, #0c1b36 0%, #152b54 100%);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .anchor-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .live-pill {
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .anchor-badge-box {
+      width: 110px;
+      height: 110px;
+      margin: 6px auto;
+      border-radius: 22px;
+      border: 2px solid var(--gold-main);
+      background: #071124;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .anchor-info h3 {
+      font-size: 1.25rem;
+      color: var(--gold-main);
+      font-weight: 900;
+    }
+
+    .anchor-info p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .broadcast-section {
+      background: var(--navy-card);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 34px;
+    }
+
+    .broadcast-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .broadcast-header h2 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--gold-main);
+    }
+
+    .broadcast-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .broadcast-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-frame-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--gold-dim);
+      background: #040b18;
+    }
+
+    .video-frame-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .broadcast-meta {
+      background: rgba(7, 17, 36, 0.55);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    body.light-mode .broadcast-meta {
+      background: #f1f5f9;
+    }
+
+    .broadcast-meta h3 {
+      color: var(--gold-main);
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .broadcast-meta p {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .yt-watch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-main);
+      color: #071124;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .yt-watch-btn:hover {
+      background: var(--gold-light);
+    }
+
+    .news-section {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold-main);
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--gold-main);
+    }
+
+    .subsection-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin: 20px 0 12px;
+      padding-right: 10px;
+      border-right: 3px solid var(--gold-main);
+    }
+
+    body.light-mode .subsection-title {
+      color: #0c1b36;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .news-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--gold-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .dot-red {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: var(--accent-red);
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .news-card p {
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+
+    .news-card ul {
+      list-style: none;
+      margin: 8px 0 10px;
+      padding-right: 4px;
+      font-size: 0.92rem;
+    }
+
+    .news-card ul li {
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .card-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 6px;
+    }
+
+    .summary-box {
+      background: linear-gradient(135deg, #0c1b36 0%, #14284e 100%);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 22px;
+      color: #f1f5f9;
+      margin-bottom: 30px;
+    }
+
+    .summary-box h2 {
+      color: var(--gold-main);
+      font-size: 1.38rem;
+      margin-bottom: 12px;
+      font-weight: 900;
+    }
+
+    .summary-box p {
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      background: #040b18;
+      color: #cbd5e1;
+      padding: 28px 5% 20px;
+      border-top: 3px solid var(--gold-main);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>
+      📅 العدد: 034 | الجمعة 4 ديسمبر 2026 |
+      <span id="canadaTime" style="color:#f3d06b;font-weight:800;">🕒 توقيت شرق كندا (ET): جاري التحديث...</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="canada-badge">🇨🇦 إصدار دولي – من كندا</span>
+      <button class="theme-btn" onclick="document.body.classList.toggle('light-mode')">☀️ / 🌙 تبديل الوضع</button>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="header-grid">
+      <div class="brand-box">
+        <div class="logo-wrapper">
+          <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#071124" />
+            <rect x="18" y="18" width="164" height="164" rx="34" fill="none" stroke="#e2b426" stroke-width="7" />
+            <circle cx="136" cy="64" r="10" fill="#e2b426" />
+            <path d="M52 94 C72 68, 92 68, 108 94 C122 116, 138 116, 148 94" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round" />
+            <path d="M52 122 C72 96, 92 96, 108 122 C122 144, 138 144, 148 122" fill="none" stroke="#e2b426" stroke-width="11" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>صحيفة الموج</h1>
+          <span class="en-name">AL-MAWJ PRESS</span>
+          <div class="slogan">نرصد الحدث.. ونربط الصورة بالسياق</div>
+        </div>
+      </div>
+      <div class="edition-box">
+        <div><strong>العدد:</strong> 034</div>
+        <div><strong>رئيس التحرير:</strong> زاد الهاجري</div>
+        <div><strong>التاريخ:</strong> الجمعة 4 ديسمبر 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker-wrap">
+    <div class="ticker-label">أخبار اليوم | الموج</div>
+    <div class="ticker-content">
+      🔴 غزة – الأمطار تغرق مخيمات النازحين والأمم المتحدة تطالب بتسهيل المساعدات • 🔴 الرياض – اعتراض صاروخ وسقوط شظايا في حي العليا • 🔴 مضيق هرمز – طهران تعلن تعرض ثلاث ناقلات لانفجارات • 🔴 باريس – اجتماع أوروبي لتشديد الإجراءات ضد أسطول الظل الروسي • 🔴 كندا – مارك كارني يقر بصعوبة تحقيق الهدف المناخي السابق • 🔴 الأرصاد – تحذير من استمرار إل نينيو حتى مارس 2027
+    </div>
+  </div>
+
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="filterSection('all', this)">الكل</button>
+        <button class="nav-btn" onclick="filterSection('editorial', this)">افتتاحية اليوم</button>
+        <button class="nav-btn" onclick="filterSection('broadcast', this)">حصاد الأسبوع</button>
+        <button class="nav-btn" onclick="filterSection('mideast', this)">الشرق الأوسط</button>
+        <button class="nav-btn" onclick="filterSection('world', this)">العالم والملفات الدولية</button>
+        <button class="nav-btn" onclick="filterSection('canada', this)">كندا</button>
+        <button class="nav-btn" onclick="filterSection('economy', this)">الاقتصاد والأسواق والطاقة</button>
+        <button class="nav-btn" onclick="filterSection('sports', this)">الرياضة</button>
+        <button class="nav-btn" onclick="filterSection('climate', this)">المناخ والبيئة</button>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="ابحث في أخبار العدد..." onkeyup="searchNews()" />
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="editorial-grid filterable-section" data-category="editorial">
+      <article class="editorial-card">
+        <span class="section-tag">افتتاحية اليوم</span>
+        <h2>افتتاحية اليوم</h2>
+        <p>أيها السيدات والسادة، تحية طيبة، معكم زاد الهاجري.</p>
+        <p>في عالم تتسارع فيه التحولات، لم تعد الأحداث الدولية مجرد أخبار متفرقة، بل أصبحت حلقات متصلة ترسم ملامح مرحلة شديدة التعقيد. من التوترات في الشرق الأوسط ومخاطر الملاحة في مضيق هرمز، إلى الحرب في أوكرانيا، والتحركات الأوروبية لمواجهة النفوذ الروسي، وصولاً إلى اضطرابات الأسواق ومخاوف الاقتصاد العالمي؛ تتداخل السياسة بالأمن، وتتشابك المصالح الدولية مع حياة الشعوب اليومية.</p>
+        <p>وفي قلب هذه التحولات، يظل السؤال الأهم: من يمتلك القدرة على التأثير في مسار الأحداث، ومن يتحمل كلفة القرارات والصراعات؟</p>
+        <p>في صحيفة الموج، لا نكتفي برصد ما يحدث، بل نبحث في أسبابه، ونفكك خلفياته، ونقرأ انعكاساته على مستقبل المنطقة والعالم، مستندين إلى الوكالات الدولية والمصادر الأمريكية والبريطانية والكندية، بعيداً عن الضجيج والروايات غير الموثقة.</p>
+        <p>هذه نشرة اليوم، نضع فيها الحدث في سياقه، ونربط الصورة بما وراءها.</p>
+        <div class="signature">زاد الهاجري رئيس التحرير – صحيفة الموج</div>
+      </article>
+
+      <aside class="anchor-card">
+        <div>
+          <div class="anchor-top-bar">
+            <span class="live-pill">AL-MAWJ PRESS</span>
+            <span style="font-size:0.8rem;font-weight:700;">🇨🇦 إصدار دولي – من كندا</span>
+          </div>
+          <div class="anchor-badge-box">
+            <svg viewBox="0 0 120 120" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="82" cy="36" r="7" fill="#d4af37" />
+              <path d="M26 56 C40 38, 56 38, 68 56 C78 72, 90 72, 98 56" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" />
+              <path d="M26 78 C40 60, 56 60, 68 78 C78 94, 90 94, 98 78" fill="none" stroke="#d4af37" stroke-width="8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="anchor-info">
+            <h3>زاد الهاجري</h3>
+            <p>رئيس التحرير – صحيفة الموج</p>
+            <p style="color:#f3d06b;font-size:0.84rem;margin-top:6px;font-weight:700;">نرصد الحدث.. ونربط الصورة بالسياق</p>
+          </div>
+        </div>
+        <div class="card-note" style="text-align:center;color:#cbd5e1;">
+          إعداد وتقديم: زاد الهاجري رئيس التحرير – صحيفة الموج | AL-MAWJ PRESS
+        </div>
+      </aside>
+    </section>
+
+    <section class="broadcast-section filterable-section" data-category="broadcast">
+      <div class="broadcast-header">
+        <h2>🎬 حصاد الأسبوع – 4 ديسمبر 2026</h2>
+        <span class="section-tag">قناة صحيفة الموج الإخبارية العالم الآن</span>
+      </div>
+      <div class="broadcast-grid">
+        <div class="video-frame-box">
+          <iframe
+            src="https://www.youtube.com/embed/WfJkNtdKC6k"
+            title="حصاد الأسبوع ٤ ديسمبر ٢٠٢٦م اعداد وتقديم المذيع زاد الهاجري"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="broadcast-meta">
+          <h3>حصاد الأسبوع ٤ ديسمبر ٢٠٢٦م</h3>
+          <p>إعداد وتقديم المذيع زاد الهاجري — قراءة تحليلية شاملة لتوازنات القوى، ملفات الشرق الأوسط، التنافس الدولي، وأسواق الطاقة والاقتصاد العالمي.</p>
+          <a class="yt-watch-btn" href="https://youtu.be/WfJkNtdKC6k?si=WoFppVoqwqKCdBqz" target="_blank" rel="noopener noreferrer">
+            ▶ مشاهدة الحلقة مباشرة على يوتيوب
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-section filterable-section" data-category="mideast">
+      <div class="section-header"><h2>أولاً | الشرق الأوسط</h2></div>
+
+      <h3 class="subsection-title">فلسطين | غزة والضفة الغربية</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>الأمطار تغرق مخيمات النازحين في غزة</h3>
+            <p>حذرت الأمم المتحدة من تفاقم الكارثة الإنسانية في قطاع غزة بعد الأمطار الغزيرة والرياح والفيضانات، مع تضرر خيام ومراكز إيواء مؤقتة. وأفادت تقارير بوفاة طفل جراء الفيضانات في خان يونس. وتزيد الأحوال الجوية القاسية من معاناة العائلات التي تواجه نقصاً في المأوى والإمدادات الأساسية.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>الأمم المتحدة تطالب بتسهيل دخول المساعدات إلى غزة</h3>
+            <p>جدد الأمين العام للأمم المتحدة مطالبته بإزالة العوائق أمام دخول المساعدات الإنسانية والإمدادات الضرورية، محذراً من أن استمرار الظروف الجوية القاسية يضاعف المخاطر على النازحين.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">لبنان</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>احتجاجات وتوتر سياسي في بيروت</h3>
+            <p>شهدت بيروت ومناطق لبنانية تجمعات احتجاجية على خلفية خلافات سياسية وقضائية مرتبطة بملف شحنة متفجرات وعناصر من حزب الله. ويثير التصعيد مخاوف من اتساع الانقسام الداخلي.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>إصابة جنود لبنانيين خلال اضطرابات قرب مطار بيروت</h3>
+            <p>أعلن الجيش اللبناني إصابة ثلاثة من جنوده خلال اضطرابات قرب طريق المطار، وأشار إلى فتح تحقيق في الحادث.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>حزب الله يتمسك بموقفه بشأن السلاح</h3>
+            <p>أكد مسؤول في حزب الله رفض الحزب التخلي عن سلاحه، في وقت تتواصل فيه الخلافات حول دور الدولة ومؤسساتها الأمنية والقضائية.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">اليمن</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>تصاعد التوتر بين الحوثيين والسعودية</h3>
+            <p>تأتي التطورات اليمنية في ظل تصاعد المواجهة الإقليمية، مع استمرار المخاوف من امتداد التوتر إلى الأراضي السعودية والممرات البحرية في البحر الأحمر وباب المندب.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>تقارير عن غارات قرب صنعاء</h3>
+            <p>نقلت وكالة أسوشيتد برس عن وزارة الصحة التابعة للحوثيين إعلان مقتل شخصين في غارات جوية قرب صنعاء. ولم تتوفر تفاصيل مستقلة كافية لتأكيد جميع ملابسات الضربات.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">السعودية</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>اعتراض صاروخ باتجاه منطقة الرياض</h3>
+            <p>أعلن التحالف العسكري بقيادة السعودية اعتراض صاروخ أُطلق باتجاه منطقة الرياض. ويأتي الإعلان في ظل تصاعد التوترات المرتبطة بالتصعيد اليمني والإقليمي.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>سقوط شظايا صاروخ في الرياض وإصابة أربعة أشخاص</h3>
+            <p>أفادت رويترز بأن شظايا صاروخ اعترضته الدفاعات الجوية سقطت على مبنى مكتبي في حي العليا بالرياض، ما أدى إلى إصابة أربعة أشخاص، بينهم مواطنان سعوديان ومقيمان مصريان.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>مقتل أربعة ضباط سوريين في السعودية وسط تضارب الروايات</h3>
+            <p>نقلت وكالة أسوشيتد برس تقارير عن مقتل أربعة ضباط سوريين، بينهم قائد البحرية السورية، في معسكر بحري داخل السعودية. وقالت رواية رسمية سورية وسعودية إن الحادث وقع خلال تدريب مشترك، بينما نقلت الوكالة عن مسؤولين سوريين وإقليميين رواية تتحدث عن ضربة حوثية. وأعلنت السعودية تشكيل لجنة للتحقيق.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">مصر</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>مصريان بين المصابين في حادث سقوط شظايا بالرياض</h3>
+            <p>أكدت رويترز أن اثنين من المصابين في حادث سقوط شظايا الصاروخ على مبنى مكتبي في الرياض كانا من المقيمين المصريين.</p>
+            <p class="card-note">ولم تتوفر في المصادر الدولية المعتمدة التي جرت مراجعتها معلومات كافية لتأكيد تطور مصري مستقل آخر خلال الفترة نفسها.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">سوريا</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>دمشق تعلن الحداد على الضباط الذين قتلوا في السعودية</h3>
+            <p>أعلنت الرئاسة السورية تعليق الاحتفالات المقررة بمناسبة عيد التحرير، وإعلان الحداد على الضباط السوريين الذين لقوا حتفهم في السعودية، وسط استمرار التحقيق في ملابسات الحادث.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>توقيف مسؤول أمني سابق في عهد الأسد في فرنسا</h3>
+            <p>نقلت أسوشيتد برس أن اللواء السابق بسام الحسن نُقل إلى السلطات القضائية الفرنسية بعد توقيفه في لبنان، في إطار تحقيقات تتعلق بملف الهجوم الكيميائي على الغوطة الشرقية عام 2013.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>إعادة افتتاح السفارة السورية في روما</h3>
+            <p>أُعلن عن إعادة افتتاح السفارة السورية في العاصمة الإيطالية، في خطوة ضمن مسار استعادة العلاقات الدبلوماسية السورية مع دول أوروبية.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">العراق</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>تجمعات لأنصار مقتدى الصدر في بغداد</h3>
+            <p>شهدت العاصمة العراقية تجمعات لأنصار مقتدى الصدر دعماً لرئيس الوزراء علي الزيدي، وسط خلافات سياسية وأمنية تتعلق بنفوذ الفصائل المسلحة والسيطرة على المعابر الحدودية.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>ملف السلاح خارج مؤسسات الدولة يعود إلى الواجهة</h3>
+            <p>تواجه الحكومة العراقية تحديات تتعلق بفرض سلطة الدولة على المعابر والموارد والملفات الأمنية، في ظل استمرار الخلافات مع قوى وفصائل مسلحة.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">إيران</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>طهران تعلن تعرض ثلاث ناقلات لانفجارات في مضيق هرمز</h3>
+            <p>قال الحرس الثوري الإيراني إن ثلاث ناقلات تعرضت لانفجارات وحرائق بعد اصطدامها بألغام بحرية. وأوضحت أسوشيتد برس أن هذه الادعاءات لم يتسنَّ التحقق منها بصورة مستقلة.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>إيران تستضيف اجتماع منظمة التعاون الاقتصادي</h3>
+            <p>تستضيف طهران اجتماع الدول الأعضاء في منظمة التعاون الاقتصادي، في محاولة لإظهار استمرار علاقاتها التجارية والإقليمية رغم العقوبات الأمريكية.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>ضغوط اقتصادية متواصلة على طهران</h3>
+            <p>تواجه إيران ضغوطاً اقتصادية مرتبطة بالعقوبات وتراجع العملة وصعوبات تصدير النفط. وتوفر التجارة البرية والإقليمية متنفساً محدوداً للاقتصاد الإيراني، لكنها لا تعوض بالكامل عائدات الطاقة.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="news-section filterable-section" data-category="world">
+      <div class="section-header"><h2>ثانياً | العالم والملفات الدولية</h2></div>
+
+      <h3 class="subsection-title">روسيا وأوكرانيا</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>اجتماع أوروبي في باريس لتشديد الإجراءات ضد أسطول الظل الروسي</h3>
+            <p>اجتمع مسؤولون ودبلوماسيون من نحو 40 دولة في باريس لبحث إجراءات جديدة تستهدف السفن التي تستخدمها روسيا للالتفاف على العقوبات. وتشمل المناقشات تشديد القيود على تغيير أعلام السفن وإغلاق الثغرات القانونية في عمليات النقل البحري.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>واشنطن تشكك في جدية موسكو بشأن مفاوضات السلام</h3>
+            <p>أفادت تقارير صحفية أمريكية بأن وزير الخارجية ماركو روبيو أبلغ دبلوماسيين في حلف شمال الأطلسي أن روسيا لا تبدو جادة في التفاوض على تسوية للحرب في أوكرانيا.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>موسكو تروّج لنص مزعوم لمكالمة بريطانية فرنسية</h3>
+            <p>عرض الكرملين نصاً قال إنه لمكالمة بين رئيس الوزراء البريطاني والرئيس الفرنسي بشأن أوكرانيا. ونفت لندن وباريس صحة النص، ووصفته الجهات المعنية بأنه مفبرك.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">الولايات المتحدة</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>بيانات الوظائف الأمريكية تحت المجهر</h3>
+            <p>أظهرت البيانات الأمريكية المنشورة خلال الفترة المشمولة بالنشرة تراجعاً في الوظائف غير الزراعية بنحو 6 آلاف وظيفة في نوفمبر، خلافاً لتوقعات كانت تشير إلى إضافة وظائف جديدة. وأشارت البيانات إلى انخفاض معدل البطالة إلى 4%.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>مجموعة قرصنة تدّعي سرقة بيانات من سجون أمريكية</h3>
+            <p>أفادت رويترز بأن مجموعة قرصنة تُعرف باسم Handala Team ادعت سرقة بيانات مرتبطة بسجون في عدة ولايات أمريكية. وتواصل الجهات المعنية التعامل مع تداعيات الحادث والتحقق من نطاق الاختراق.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">بريطانيا وأوروبا</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>بريطانيا تتهم ثلاثة أشخاص بمحاولة دخول منشأة صناعية عسكرية</h3>
+            <p>قالت الشرطة البريطانية المختصة بمكافحة الإرهاب إن ثلاثة مواطنين بريطانيين وُجهت إليهم اتهامات بمحاولة دخول منشأة Sheffield Forgemasters المرتبطة بإنتاج معدات عسكرية ومكونات للغواصات النووية.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>مؤشر FTSE 100 يسجل مستوى قياسياً</h3>
+            <p>سجل مؤشر الأسهم البريطاني مستوى قياسياً جديداً، مدعوماً بتحركات في أسهم قطاعات الطاقة والتعدين والدفاع والقطاع المالي.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">آسيا</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>ارتفاع حصيلة قتلى الاضطرابات في إقليم بابوا الإندونيسي</h3>
+            <p>أعلنت الشرطة الإندونيسية ارتفاع عدد القتلى في الاضطرابات المرتبطة بالاحتجاجات على الاستقلال في الإقليم إلى 62 شخصاً.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>كيم جونغ أون ينهي زيارته إلى الصين</h3>
+            <p>أنهى الزعيم الكوري الشمالي زيارته الرسمية إلى بكين، وسط اهتمام بمستقبل التعاون السياسي والاقتصادي بين البلدين وانعكاساته على أمن شرق آسيا.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">الأمم المتحدة والفاتيكان</h3>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>مجلس الأمن لم يتوصل إلى توافق بشأن خليفة غوتيريش</h3>
+            <p>لم يتوصل مجلس الأمن إلى توافق بشأن الأمين العام المقبل للأمم المتحدة، مع اقتراب انتهاء ولاية أنطونيو غوتيريش في نهاية ديسمبر.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>الفاتيكان يعلن قراراً بشأن بطريركين من الكنائس الشرقية</h3>
+            <p>تناولت تقارير دولية قراراً بابوياً نادراً يتعلق بعزل بطريركين من الكنائس الشرقية الكاثوليكية.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="news-section filterable-section" data-category="canada">
+      <div class="section-header"><h2>ثالثاً | كندا</h2></div>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>مارك كارني يقر بصعوبة تحقيق الهدف المناخي السابق</h3>
+            <p>قال رئيس الوزراء الكندي مارك كارني إن كندا لن تحقق هدف خفض الانبعاثات الذي وضعته الحكومة السابقة، معلناً توجهاً يركز على الاستثمار وتطوير قطاع الطاقة.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>اختراق إلكتروني يستهدف نظام تصاريح الصادرات الكندية</h3>
+            <p>أفادت تقارير كندية بأن اختراقاً إلكترونياً استهدف نظام تصاريح الصادرات العسكرية والتجارية NEXCOL، وأثر في نحو 125 ألف مستند. وقالت السلطات إن الاختراق جرى احتواؤه وإن النظام عاد إلى العمل.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="news-section filterable-section" data-category="economy">
+      <div class="section-header"><h2>رابعاً | الاقتصاد والأسواق والطاقة</h2></div>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>النفط يتراجع مع ارتفاع المخزونات الأمريكية</h3>
+            <p>تراجعت أسعار النفط مع ارتفاع مخزونات الخام والوقود في الولايات المتحدة، ما خفف بعض المخاوف بشأن نقص الإمدادات. لكن التوترات في مضيق هرمز تظل عاملاً مؤثراً في حركة الأسعار.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>منظمة التعاون الاقتصادي ترفع توقعاتها للنمو العالمي</h3>
+            <p>رفعت المنظمة توقعاتها لنمو الاقتصاد العالمي في 2026 إلى 3.2%، مع استمرار التحذيرات من مخاطر الطاقة والتوترات الجيوسياسية والتقلبات المالية.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>تحذيرات من مخاطر التوسع في استثمارات الذكاء الاصطناعي</h3>
+            <p>حذرت المنظمة من أن التقييمات المرتفعة لشركات التكنولوجيا والترابط بين الاستثمارات قد يضخمان أثر أي تصحيح حاد في الأسواق.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>الدولار والأسهم تحت تأثير البيانات الاقتصادية</h3>
+            <p>تتابع الأسواق بيانات الوظائف الأمريكية وتحركات الدولار وأسهم التكنولوجيا، وسط ترقب المستثمرين لاتجاه أسعار الفائدة والسياسات النقدية.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>بورصة لندن تسجل مستوى قياسياً جديداً</h3>
+            <p>سجل مؤشر FTSE 100 مستوى قياسياً، رغم الضغوط التي تواجه بعض قطاعات التكنولوجيا عالمياً.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="news-section filterable-section" data-category="sports">
+      <div class="section-header"><h2>خامساً | الرياضة</h2></div>
+      <div class="cards-grid">
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>إدمونتون أويلرز يحقق الفوز على واشنطن كابيتالز</h3>
+            <p>تناولت رويترز فوز إدمونتون أويلرز على واشنطن كابيتالز، مع تألق ليون درايسايتل وكونور ماكديفيد.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div>
+            <h3><span class="dot-red"></span>مواجهات دوري الهوكي NHL</h3>
+            <p>تتضمن قائمة المباريات المنشورة لهذا اليوم مواجهات:</p>
+            <ul>
+              <li>نيويورك آيلندرز أمام سان خوسيه.</li>
+              <li>سانت لويس أمام شيكاغو.</li>
+              <li>فانكوفر أمام بافالو.</li>
+              <li>أنهايم أمام سياتل.</li>
+            </ul>
+            <p class="card-note">المواعيد بحسب الجدول الرياضي المنشور، ويجب مراجعة الجدول الرسمي قبل اعتمادها للبث.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="summary-box filterable-section" data-category="climate">
+      <h2>سادساً | المناخ والبيئة</h2>
+      <p>🔴 المنظمة العالمية للأرصاد تحذر من استمرار ظاهرة إل نينيو</p>
+      <p>تتوقع المنظمة العالمية للأرصاد الجوية استمرار ظاهرة إل نينيو حتى مارس 2027، مع احتمال امتداد آثارها إلى مايو. وتشمل المخاطر موجات حر وجفافاً وفيضانات واضطرابات في أنماط الأمطار وسلاسل الإمداد.</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong style="color:#d4af37;font-size:1.1rem;">صحيفة الموج | AL-MAWJ PRESS</strong>
+    <p style="font-size:0.9rem;color:#e2e8f0;margin-top:6px;">إعداد وتقديم: زاد الهاجري رئيس التحرير – صحيفة الموج | AL-MAWJ PRESS</p>
+    <p style="font-size:0.86rem;color:#f3d06b;margin-top:4px;">نرصد الحدث.. ونربط الصورة بالسياق.</p>
+    <p style="font-size:0.82rem;color:#94a3b8;margin-top:8px;">جميع الحقوق محفوظة لصحيفة الموج 2026 توقيت شرق كندا</p>
+  </footer>
+
+  <script>
+    function updateCanadaTime() {
+      const el = document.getElementById('canadaTime');
+      if (!el) return;
+      try {
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat('ar-CA', {
+          timeZone: 'America/Toronto',
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        }).format(now);
+        el.textContent = '🕒 توقيت شرق كندا (ET): ' + formatted;
+      } catch (e) {
+        el.textContent = '🕒 توقيت شرق كندا (ET - America/Toronto)';
+      }
+    }
+    updateCanadaTime();
+    setInterval(updateCanadaTime, 1000);
+
+    function filterSection(category, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.filterable-section').forEach(sec => {
+        sec.classList.toggle('hidden', !(category === 'all' || sec.dataset.category === category));
+      });
+    }
+
+    function searchNews() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      document.querySelectorAll('.news-card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>: #94a3b8;
     --bg-body: #071124;
     --border-color: rgba(212, 175, 55, 0.25);
     --accent-red: #ef4444;
