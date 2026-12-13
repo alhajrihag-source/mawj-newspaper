@@ -1,6 +1,908 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إذاعة وصحيفة الموج | AL-MAWJ PRESS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --soft-white: #fffafa;
+      --red: #d80621;
+      --red-dark: #9e0014;
+      --red-soft: #fff1f2;
+      --red-border: #f3c2c8;
+      --ink: #1e090c;
+      --ink-muted: #6b2b33;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--white);
+      color: var(--ink);
+      line-height: 1.75;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية بيضاء مع موجات إذاعية حمراء وبيضاء متحركة */
+    .radio-waves-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(216, 6, 33, 0.05) 0%, rgba(255, 255, 255, 0) 60%),
+        var(--white);
+    }
+
+    .wave-ring {
+      position: absolute;
+      left: 50%;
+      top: 190px;
+      transform: translate(-50%, -50%) scale(0.35);
+      border-radius: 50%;
+      border: 2.5px solid rgba(216, 6, 33, 0.16);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9), 0 0 0 8px rgba(216, 6, 33, 0.08);
+      animation: radioPulse 7s linear infinite;
+    }
+
+    .wave-ring:nth-child(2) { animation-delay: 1.4s; }
+    .wave-ring:nth-child(3) { animation-delay: 2.8s; }
+    .wave-ring:nth-child(4) { animation-delay: 4.2s; }
+    .wave-ring:nth-child(5) { animation-delay: 5.6s; }
+
+    @keyframes radioPulse {
+      0% {
+        width: 140px;
+        height: 140px;
+        opacity: 0.75;
+      }
+      100% {
+        width: 1550px;
+        height: 1550px;
+        opacity: 0;
+      }
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* شريط علوي أحمر وأبيض */
+    .top-strip {
+      background-color: var(--red);
+      color: var(--white);
+      padding: 10px 20px;
+      border-bottom: 2px solid var(--white);
+      box-shadow: 0 2px 0 var(--red);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .top-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--red);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: blinkDot 1.2s infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    /* الترويسة الرئيسية */
+    header.masthead {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 3px solid var(--red);
+      padding: 26px 0 22px;
+    }
+
+    .masthead-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .brand-logo-wrap {
+      width: 118px;
+      height: 118px;
+      border-radius: 26px;
+      background: var(--white);
+      border: 3px solid var(--red);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(216, 6, 33, 0.14);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 20px;
+    }
+
+    .brand-title {
+      font-size: clamp(1.7rem, 4vw, 2.75rem);
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-tagline {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .edition-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-top: 4px;
+      padding: 10px 20px;
+      background: var(--red-soft);
+      border: 1.5px solid var(--red);
+      border-radius: 12px;
+      color: var(--red-dark);
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    /* موجة صوتية أفقية تفاعلية للأخبار والإذاعة */
+    .equalizer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+      padding: 10px 18px;
+      background: var(--white);
+      border: 1.5px solid var(--red-border);
+      border-radius: 999px;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 4px;
+      background: var(--red);
+      border-radius: 3px;
+      animation: eqAnim 1.1s ease-in-out infinite;
+    }
+
+    .eq-bars span:nth-child(1) { height: 8px; animation-delay: 0.0s; }
+    .eq-bars span:nth-child(2) { height: 18px; animation-delay: 0.15s; }
+    .eq-bars span:nth-child(3) { height: 22px; animation-delay: 0.3s; }
+    .eq-bars span:nth-child(4) { height: 14px; animation-delay: 0.45s; }
+    .eq-bars span:nth-child(5) { height: 20px; animation-delay: 0.6s; }
+    .eq-bars span:nth-child(6) { height: 10px; animation-delay: 0.75s; }
+    .eq-bars span:nth-child(7) { height: 17px; animation-delay: 0.9s; }
+
+    .eq-bars.paused span {
+      animation: none;
+      height: 6px;
+      opacity: 0.45;
+    }
+
+    @keyframes eqAnim {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+
+    .radio-toggle-btn {
+      background: var(--red);
+      color: var(--white);
+      border: 2px solid var(--red);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .radio-toggle-btn:hover {
+      background: var(--white);
+      color: var(--red);
+    }
+
+    /* شريط التنقل والبحث والتصفية */
+    .controls-section {
+      padding: 22px 0 10px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 18px;
+      border: 2px solid var(--red);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .search-input:focus {
+      box-shadow: 0 0 0 4px rgba(216, 6, 33, 0.14);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      background: var(--white);
+      color: var(--red);
+      border: 1.5px solid var(--red);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* الأقسام والأخبار */
+    main {
+      padding: 16px 0 48px;
+    }
+
+    .section-block {
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--red);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(216, 6, 33, 0.06);
+    }
+
+    .section-header {
+      background: var(--red);
+      color: var(--white);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--white);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .section-count {
+      background: var(--white);
+      color: var(--red);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .news-list {
+      padding: 18px 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .news-card {
+      background: var(--white);
+      border: 1.5px solid var(--red-border);
+      border-right: 5px solid var(--red);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--red);
+      box-shadow: 0 6px 16px rgba(216, 6, 33, 0.1);
+    }
+
+    .news-headline {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--red-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .news-body {
+      font-size: 0.98rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--red-soft);
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      color: var(--red-dark);
+      font-weight: 800;
+      margin-top: 24px;
+      display: none;
+    }
+
+    /* التذييل */
+    footer.site-footer {
+      background: var(--white);
+      border-top: 3px solid var(--red);
+      padding: 28px 0 34px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .footer-slogan {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .footer-editor {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 640px) {
+      .news-list {
+        padding: 14px;
+      }
+      .news-card {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="radio-waves-bg" aria-hidden="true">
+    <div class="wave-ring"></div>
+    <div class="wave-ring"></div>
+    <div class="wave-ring"></div>
+    <div class="wave-ring"></div>
+    <div class="wave-ring"></div>
+  </div>
+
+  <div class="content-layer">
+    <div class="top-strip">
+      <div class="container top-strip-inner">
+        <span class="live-indicator">
+          <span class="live-dot"></span>
+          بث مباشر • إذاعة وصحيفة الموج
+        </span>
+        <span>الأحد 13 ديسمبر 2026 — العدد الدولي – إصدار من كندا</span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="container masthead-box">
+        <div class="brand-logo-wrap">
+          <img id="brandLogo" alt="شعار إذاعة وصحيفة الموج | AL-MAWJ PRESS" />
+        </div>
+        <h1 class="brand-title">إذاعة وصحيفة الموج | AL-MAWJ PRESS</h1>
+        <p class="brand-tagline">نرصد الحدث.. ونربط الصورة بالسياق</p>
+        <div class="edition-meta">
+          <span>الأحد 13 ديسمبر 2026</span>
+          <span>•</span>
+          <span>العدد الدولي – إصدار من كندا</span>
+          <span>•</span>
+          <span>زاد الهاجري رئيس التحرير</span>
+        </div>
+
+        <div class="equalizer-bar">
+          <div class="eq-bars" id="eqBars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span style="font-weight: 800; color: var(--red); font-size: 0.9rem;">موجات البث الإذاعي المباشر</span>
+          <button type="button" class="radio-toggle-btn" id="toggleRadioBtn">إيقاف الموجات</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-section">
+      <div class="container">
+        <div class="search-box-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="ابحث في أخبار العدد الدولي (كندا، لبنان، اليمن، الطاقة، الرياضة...)"
+            aria-label="ابحث في أخبار العدد"
+          />
+        </div>
+        <div class="nav-pills" id="navPills"></div>
+      </div>
+    </section>
+
+    <main>
+      <div class="container">
+        <div id="sectionsContainer"></div>
+        <div id="emptyState" class="empty-state">لا توجد أخبار مطابقة لبحثك الحالي.</div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-brand">صحيفة الموج | AL-MAWJ PRESS</div>
+        <div class="footer-slogan">نرصد الحدث.. ونربط الصورة بالسياق</div>
+        <div class="footer-editor">إعداد وتحرير: زاد الهاجري</div>
+        <div class="footer-copy">جميع الحقوق محفوظة لصحيفة الموج – 2026 – كندا.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+      <rect x="10" y="10" width="220" height="220" rx="46" fill="#ffffff" stroke="#d80621" stroke-width="10"/>
+      <rect x="20" y="20" width="200" height="200" rx="38" fill="none" stroke="#d80621" stroke-width="3"/>
+      <!-- موجات إذاعية يمين ويسار -->
+      <path d="M74 68 C50 84, 50 116, 74 132" fill="none" stroke="#d80621" stroke-width="8" stroke-linecap="round"/>
+      <path d="M56 54 C24 78, 24 122, 56 146" fill="none" stroke="#d80621" stroke-width="8" stroke-linecap="round"/>
+      <path d="M166 68 C190 84, 190 116, 166 132" fill="none" stroke="#d80621" stroke-width="8" stroke-linecap="round"/>
+      <path d="M184 54 C216 78, 216 122, 184 146" fill="none" stroke="#d80621" stroke-width="8" stroke-linecap="round"/>
+      <!-- برج البث وورقة القيقب الكندية -->
+      <line x1="120" y1="124" x2="120" y2="164" stroke="#d80621" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="120" cy="100" r="28" fill="#d80621"/>
+      <polygon points="120,81 124,91 133,89 130,97 138,101 128,105 130,112 122,109 122,116 118,116 118,109 110,112 112,105 102,101 110,97 107,89 116,91" fill="#ffffff"/>
+      <!-- خط الموجة الإذاعية -->
+      <polyline points="42,164 84,164 98,142 112,178 128,144 142,174 156,164 198,164" fill="none" stroke="#d80621" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- نص الشعار -->
+      <text x="120" y="196" text-anchor="middle" fill="#d80621" font-family="Cairo, Arial, sans-serif" font-size="14" font-weight="900">إذاعة وصحيفة الموج</text>
+      <text x="120" y="213" text-anchor="middle" fill="#d80621" font-family="Cairo, Arial, sans-serif" font-size="11.5" font-weight="800">AL-MAWJ PRESS</text>
+    </svg>`;
+
+    const logoImg = document.getElementById("brandLogo");
+    logoImg.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO_SVG);
+
+    const SECTIONS = [
+      {
+        id: "sec-1",
+        title: "أولاً: كندا",
+        items: [
+          {
+            num: "1",
+            headline: "كندا والهند تنهيان مفاوضات اتفاق التجارة الحرة",
+            body: "أعلن رئيس الوزراء الكندي مارك كارني ورئيس الوزراء الهندي ناريندرا مودي انتهاء مفاوضات اتفاق تجاري شامل، يستهدف خفض أو إلغاء الرسوم على أكثر من 95% من التجارة بين البلدين، مع هدف رفع التبادل التجاري إلى 70 مليار دولار كندي بحلول 2030."
+          },
+          {
+            num: "2",
+            headline: "كندا تعلن استراتيجية جديدة لتقليل الاعتماد على الولايات المتحدة",
+            body: "كشفت الحكومة الكندية عن توجه جديد لتعزيز استقلالها الاقتصادي والاستراتيجي، يستهدف مضاعفة الصادرات إلى الأسواق خارج الولايات المتحدة لتصل إلى 600 مليار دولار كندي سنوياً بحلول 2035."
+          },
+          {
+            num: "3",
+            headline: "بنك كندا يرفع سعر الفائدة إلى 2.75%",
+            body: "رفع البنك المركزي الكندي سعر الفائدة الرئيسي بمقدار 25 نقطة أساس، في ثاني زيادة متتالية، مشيراً إلى مخاطر ارتفاع تكاليف الطاقة والتضخم."
+          }
+        ]
+      },
+      {
+        id: "sec-2",
+        title: "ثانياً: لبنان",
+        items: [
+          {
+            num: "4",
+            headline: "أنصار حزب الله يواصلون إغلاق طرق في بيروت",
+            body: "تواصلت الاحتجاجات وإغلاق الطرق في العاصمة اللبنانية، رفضاً لقرار إحالة قضية تهريب متفجرات يُشتبه في ارتباطها بحزب الله إلى المجلس العدلي."
+          },
+          {
+            num: "5",
+            headline: "القضاء اللبناني يعيّن محققاً في قضية المتفجرات",
+            body: "عيّن قضاة لبنانيون نجيب دحداح لقيادة التحقيق في قضية متفجرات قيل إنها هُرّبت بواسطة أشخاص مرتبطين بحزب الله، وسط تصاعد الخلاف السياسي حول القضية."
+          }
+        ]
+      },
+      {
+        id: "sec-3",
+        title: "ثالثاً: اليمن",
+        items: [
+          {
+            num: "6",
+            headline: "تقارير عن غارة استهدفت مركز احتجاز في صعدة",
+            body: "قالت وسائل إعلام تابعة للحوثيين إن غارات جوية سعودية استهدفت مركز احتجاز في محافظة صعدة، وأعلنت سقوط 55 قتيلاً و27 مصاباً. ولم تتمكن رويترز من التحقق المستقل من حصيلة الضحايا، وقال الجانب السعودي إنه يراجع طلباً للتعليق."
+          },
+          {
+            num: "7",
+            headline: "هجوم يستهدف مقر خفر السواحل في عدن",
+            body: "أعلنت سلطات محلية مقتل أربعة أشخاص وإصابة ثلاثة وفقدان اثنين إثر هجوم استهدف مقر خفر السواحل في العاصمة المؤقتة عدن."
+          }
+        ]
+      },
+      {
+        id: "sec-4",
+        title: "رابعاً: إيران",
+        items: [
+          {
+            num: "8",
+            headline: "الحرس الثوري الإيراني يعلن إسقاط طائرة أمريكية مسيّرة",
+            body: "قال الحرس الثوري الإيراني إنه أسقط طائرة أمريكية مسيّرة من طراز MQ-9 بعد دخولها المجال الجوي الإيراني جنوب بوشهر. ولم يتوفر تأكيد مستقل للرواية الإيرانية."
+          },
+          {
+            num: "9",
+            headline: "إيران تمدد إغلاق المدارس والمكاتب بسبب أزمة الطاقة",
+            body: "أعلنت السلطات الإيرانية تمديد إجراءات الإغلاق والتعليم الإلكتروني في أنحاء البلاد، في ظل نقص الطاقة ومخاوف مرتبطة بانتشار الإنفلونزا."
+          }
+        ]
+      },
+      {
+        id: "sec-5",
+        title: "خامساً: الولايات المتحدة",
+        items: [
+          {
+            num: "10",
+            headline: "قادة مجموعة العشرين يتوافدون إلى ميامي",
+            body: "تستضيف الولايات المتحدة قمة مجموعة العشرين وسط خلافات دولية بشأن الحرب في إيران وأوكرانيا والتجارة والطاقة والذكاء الاصطناعي."
+          },
+          {
+            num: "11",
+            headline: "ترامب يستعد لاستضافة شي جين بينغ في لقاء على هامش القمة",
+            body: "من المقرر أن يستضيف الرئيس الأمريكي دونالد ترامب الرئيس الصيني شي جين بينغ في عشاء يوم الثلاثاء، وسط مساعٍ لتمديد التهدئة التجارية بين واشنطن وبكين."
+          }
+        ]
+      },
+      {
+        id: "sec-6",
+        title: "سادساً: إسرائيل وفلسطين",
+        items: [
+          {
+            num: "12",
+            headline: "احتجاجات متباينة في إسرائيل بعد تشكيل الحكومة الجديدة",
+            body: "شهدت تل أبيب مظاهرات مؤيدة ومعارضة لحكومة غادي آيزنكوت، وأوقفت الشرطة عدداً من المحتجين الذين أغلقوا طريقاً رئيسياً."
+          },
+          {
+            num: "13",
+            headline: "غارات إسرائيلية توقع قتلى في قطاع غزة",
+            body: "أفادت مصادر صحية فلسطينية بمقتل عشرة أشخاص في غارات إسرائيلية منفصلة على القطاع، بينهم لاعب كرة سلة فلسطيني. وأكد الجيش الإسرائيلي أنه قتل اللاعب في غارة، بحسب التقارير المنشورة."
+          },
+          {
+            num: "14",
+            headline: "طفل يولد بعملية طارئة بعد مقتل والدته في غزة",
+            body: "نجح الأطباء في إنقاذ طفل عبر عملية ولادة طارئة بعد مقتل والدته في غارة إسرائيلية، فيما نُقل المولود إلى الرعاية الطبية."
+          },
+          {
+            num: "15",
+            headline: "إسرائيل تعيّن نائبة جديدة لوزير الخارجية",
+            body: "أعلن وزير الخارجية الإسرائيلي يائير لابيد تعيين دفورا شريفيان باخار نائبة له، وفق ما أوردته وكالة أسوشيتد برس."
+          }
+        ]
+      },
+      {
+        id: "sec-7",
+        title: "سابعاً: روسيا وأوكرانيا",
+        items: [
+          {
+            num: "16",
+            headline: "روسيا تعلن استهداف ثلاث سفن شحن قرب أوديسا",
+            body: "قالت وزارة الدفاع الروسية إن قواتها استهدفت ثلاث سفن شحن قرب مدينة أوديسا الأوكرانية، مدعية أنها كانت تنقل إمدادات عسكرية. ولم تتمكن رويترز من التحقق المستقل من هذه المزاعم."
+          },
+          {
+            num: "17",
+            headline: "الأمم المتحدة تحذر من استمرار استهداف منشآت الطاقة الأوكرانية",
+            body: "قال مكتب الأمم المتحدة لحقوق الإنسان إن منشآت الطاقة الأوكرانية تعرضت لهجمات روسية شبه يومية منذ أواخر سبتمبر، ما أدى إلى انقطاعات واسعة في الكهرباء."
+          }
+        ]
+      },
+      {
+        id: "sec-8",
+        title: "ثامناً: بريطانيا",
+        items: [
+          {
+            num: "18",
+            headline: "بريطانيا تعلن حزمة صواريخ إضافية لأوكرانيا",
+            body: "أعلن رئيس الوزراء البريطاني آندي بورنهام تقديم حزمة جديدة من صواريخ كروز بعيدة المدى إلى كييف اعتباراً من الشهر المقبل، في إطار استمرار الدعم البريطاني لأوكرانيا."
+          }
+        ]
+      },
+      {
+        id: "sec-9",
+        title: "تاسعاً: فرنسا",
+        items: [
+          {
+            num: "19",
+            headline: "حكومة فرنسا تنجو من تصويت أول لحجب الثقة",
+            body: "نجا رئيس الوزراء الفرنسي سيباستيان لوكورنو من أول تصويت لحجب الثقة، بعد حصول مذكرة المعارضة على 125 صوتاً، أقل من العدد المطلوب لإسقاط الحكومة، وسط خلافات حول موازنة 2027."
+          }
+        ]
+      },
+      {
+        id: "sec-10",
+        title: "عاشراً: أوروبا",
+        items: [
+          {
+            num: "20",
+            headline: "رئيس وزراء بلجيكا يستقيل بعد فشل مفاوضات الموازنة",
+            body: "قدم رئيس الوزراء بارت دي ويفر استقالته بعد انهيار المفاوضات بين أحزاب الائتلاف بشأن الموازنة، وقبل الملك فيليب الاستقالة وطلب من الحكومة مواصلة تسيير الأعمال."
+          },
+          {
+            num: "21",
+            headline: "الاتحاد الأوروبي يؤجل مفاوضات الموازنة طويلة الأجل",
+            body: "أُرجئت المفاوضات بشأن موازنة الاتحاد الأوروبي للفترة 2028–2034 إلى أواخر يناير، بعد تعذر التوصل إلى توافق بين الدول الأعضاء."
+          },
+          {
+            num: "22",
+            headline: "الاتحاد الأوروبي يطلق خطة لحماية الصناعات وسلاسل الإمداد",
+            body: "كشفت المفوضية الأوروبية عن مبادرة DiversifyEU لتنويع مصادر المواد الخام وتقليل الاعتماد على موردين خارجيين، وتعزيز قدرة الصناعات الأوروبية على مواجهة المنافسة والاضطرابات التجارية."
+          }
+        ]
+      },
+      {
+        id: "sec-11",
+        title: "الحادي عشر: صربيا – بلغراد",
+        items: [
+          {
+            num: "23",
+            headline: "انفجارات مصنع المتفجرات قرب بلغراد تخلّف 11 قتيلاً وأكثر من 1700 مصاب",
+            body: "تواصل السلطات الصربية التحقيق في انفجارات مصنع Prva Iskra في منطقة باريتش، جنوب غربي بلغراد. وتسببت الكارثة في أضرار واسعة بالمنازل وإجلاء السكان وإعلان الحداد ثلاثة أيام. ولا يزال سبب الانفجارات مجهولاً."
+          }
+        ]
+      },
+      {
+        id: "sec-12",
+        title: "الثاني عشر: الخليج",
+        items: [
+          {
+            num: "24",
+            headline: "اتصال بين ولي العهد السعودي والرئيس التركي",
+            body: "بحث ولي العهد السعودي الأمير محمد بن سلمان والرئيس التركي رجب طيب أردوغان العلاقات الثنائية والتطورات الإقليمية والدولية خلال اتصال هاتفي."
+          }
+        ]
+      },
+      {
+        id: "sec-13",
+        title: "الثالث عشر: الاقتصاد والطاقة",
+        items: [
+          {
+            num: "25",
+            headline: "النفط يسجل أكبر تراجع أسبوعي منذ أشهر",
+            body: "انخفض خام برنت إلى 84.77 دولاراً للبرميل، فيما سجل خام غرب تكساس الوسيط 77.20 دولاراً، في إغلاق الجمعة، متأثراً بارتفاع المخزونات ومخاوف تباطؤ الاقتصاد الأمريكي."
+          },
+          {
+            num: "26",
+            headline: "البنوك المركزية الكبرى تواصل تشديد السياسة النقدية",
+            body: "تشير متابعة رويترز إلى استمرار توجه عدد من البنوك المركزية نحو رفع أسعار الفائدة لمواجهة التضخم، مع توقع اختلاف مسارات السياسة النقدية خلال 2027."
+          }
+        ]
+      },
+      {
+        id: "sec-14",
+        title: "الرابع عشر: الرياضة الكندية",
+        items: [
+          {
+            num: "27",
+            headline: "تورونتو ومونتريال وفانكوفر تحقق انتصارات في دوري الهوكي",
+            body: "شهدت مباريات دوري NHL السبت فوز تورونتو على فيغاس 4-3 بعد الوقت الإضافي، ومونتريال على كولومبوس 5-2، وفانكوفر على لوس أنجلوس 3-2. وفي المقابل خسرت وينيبيغ أمام مينيسوتا 3-1، وأوتاوا أمام إدمونتون 1-0 بعد الوقت الإضافي."
+          }
+        ]
+      },
+      {
+        id: "sec-15",
+        title: "الخامس عشر: الرياضة الأمريكية",
+        items: [
+          {
+            num: "28",
+            headline: "غولدن ستيت يتغلب على كليفلاند في دوري السلة الأمريكي",
+            body: "فاز غولدن ستيت ووريورز على كليفلاند كافالييرز بنتيجة 116-106، ضمن مباريات دوري NBA."
+          },
+          {
+            num: "29",
+            headline: "دنفر يحقق فوزاً كبيراً على يوتا",
+            body: "تغلب دنفر ناغتس على يوتا جاز بنتيجة 137-123، في واحدة من أبرز نتائج مباريات السبت."
+          }
+        ]
+      },
+      {
+        id: "sec-16",
+        title: "السادس عشر: الرياضة الأوروبية",
+        items: [
+          {
+            num: "30",
+            headline: "مواجهات قوية في الدوريات الأوروبية اليوم",
+            body: "تتجه الأنظار إلى عدد من مباريات الأحد، أبرزها أرسنال أمام بورنموث، ومانشستر يونايتد أمام كريستال بالاس، وريال مدريد أمام أوساسونا، ونابولي أمام ميلان، وليون أمام مارسيليا. هذه مباريات مقررة وليست نتائج نهائية."
+          }
+        ]
+      }
+    ];
+
+    const navPills = document.getElementById("navPills");
+    const sectionsContainer = document.getElementById("sectionsContainer");
+    const searchInput = document.getElementById("searchInput");
+    const emptyState = document.getElementById("emptyState");
+
+    let activeSection = "ALL";
+
+    function buildPills() {
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "nav-pill active";
+      allBtn.textContent = "كل الأقسام (30)";
+      allBtn.dataset.sec = "ALL";
+      navPills.appendChild(allBtn);
+
+      SECTIONS.forEach(sec => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-pill";
+        btn.textContent = sec.title;
+        btn.dataset.sec = sec.id;
+        navPills.appendChild(btn);
+      });
+
+      navPills.addEventListener("click", (e) => {
+        const btn = e.target.closest(".nav-pill");
+        if (!btn) return;
+        activeSection = btn.dataset.sec;
+        document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderNews();
+      });
+    }
+
+    function renderNews() {
+      const q = searchInput.value.trim().toLowerCase();
+      sectionsContainer.innerHTML = "";
+      let visibleCount = 0;
+
+      SECTIONS.forEach(sec => {
+        if (activeSection !== "ALL" && activeSection !== sec.id) return;
+
+        const filteredItems = sec.items.filter(item => {
+          if (!q) return true;
+          return (
+            item.headline.toLowerCase().includes(q) ||
+            item.body.toLowerCase().includes(q) ||
+            sec.title.toLowerCase().includes(q)
+          );
+        });
+
+        if (filteredItems.length === 0) return;
+        visibleCount += filteredItems.length;
+
+        const block = document.createElement("section");
+        block.className = "section-block";
+        block.id = sec.id;
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+        header.innerHTML = `<h2 class="section-title">${sec.title}</h2><span class="section-count">${filteredItems.length} ${filteredItems.length === 1 ? "خبر" : "أخبار"}</span>`;
+
+        const list = document.createElement("div");
+        list.className = "news-list";
+
+        filteredItems.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "news-card";
+          card.innerHTML = `
+            <h3 class="news-headline">🔴 ${item.num}. ${item.headline}</h3>
+            <p class="news-body">${item.body}</p>
+          `;
+          list.appendChild(card);
+        });
+
+        block.appendChild(header);
+        block.appendChild(list);
+        sectionsContainer.appendChild(block);
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", renderNews);
+
+    const eqBars = document.getElementById("eqBars");
+    const toggleRadioBtn = document.getElementById("toggleRadioBtn");
+    let wavesRunning = true;
+
+    toggleRadioBtn.addEventListener("click", () => {
+      wavesRunning = !wavesRunning;
+      const rings = document.querySelectorAll(".wave-ring");
+      if (wavesRunning) {
+        eqBars.classList.remove("paused");
+        rings.forEach(r => r.style.animationPlayState = "running");
+        toggleRadioBtn.textContent = "إيقاف الموجات";
+      } else {
+        eqBars.classList.add("paused");
+        rings.forEach(r => r.style.animationPlayState = "paused");
+        toggleRadioBtn.textContent = "تشغيل الموجات";
+      }
+    });
+
+    buildPills();
+    renderNews();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صحيفة الموج | AL-MAWJ PRESS - نشرة الأربعاء 9 ديسمبر 2026</title>
