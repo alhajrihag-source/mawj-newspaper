@@ -998,6 +998,109 @@ footer { background: #d80621; color: #ffffff; padding: 28px 4% 22px; border-top:
 .hidden { display: none !important; }
 </style>
 </head>
+(function removeGoldAndNavyColors() {
+  const RED = "#d80621";
+  const RED_DARK = "#9e0014";
+  const WHITE = "#ffffff";
+
+  // أنماط وقيم تُعتبر ذهبية أو كحلية
+  const forbiddenColorPatterns = [
+    /#d4af37/i, /#ffd700/i, /#c5a059/i, /#b8860b/i, /#daa520/i, /#f0e68c/i,
+    /#000080/i, /#001f3f/i, /#0a192f/i, /#1b263b/i, /#1e3a8a/i, /#0f172a/i, /#172554/i,
+    /\bgold\b/i, /\bgoldenrod\b/i, /\bnavy\b/i, /\bmidnight\b/i,
+    /rgba?\(\s*212\s*,\s*175\s*,\s*55/i,
+    /rgba?\(\s*255\s*,\s*215\s*,\s*0/i,
+    /rgba?\(\s*0\s*,\s*0\s*,\s*128/i,
+    /rgba?\(\s*0\s*,\s*31\s*,\s*63/i,
+    /rgba?\(\s*10\s*,\s*25\s*,\s*47/i,
+    /rgba?\(\s*15\s*,\s*23\s*,\s*42/i
+  ];
+
+  function isForbiddenValue(val) {
+    if (!val || typeof val !== "string") return false;
+    return forbiddenColorPatterns.some((rx) => rx.test(val));
+  }
+
+  function sanitizeColorString(val, fallback = RED_DARK) {
+    if (!val || typeof val !== "string") return val;
+    let out = val;
+    forbiddenColorPatterns.forEach((rx) => {
+      out = out.replace(new RegExp(rx.source, "gi"), fallback);
+    });
+    return out;
+  }
+
+  // 1. تنظيف متغيرات CSS على :root و body
+  [document.documentElement, document.body].forEach((el) => {
+    if (!el) return;
+    for (let i = 0; i < el.style.length; i++) {
+      const prop = el.style[i];
+      const currentVal = el.style.getPropertyValue(prop);
+      if (isForbiddenValue(currentVal)) {
+        el.style.setProperty(prop, sanitizeColorString(currentVal, RED_DARK));
+      }
+    }
+  });
+
+  // 2. تنظيف جميع العناصر والأنماط المضمنة وسمات SVG
+  const allElements = document.querySelectorAll("*");
+  allElements.forEach((el) => {
+    // الأنماط المضمنة style=""
+    if (el.hasAttribute("style")) {
+      const rawStyle = el.getAttribute("style");
+      if (isForbiddenValue(rawStyle)) {
+        el.setAttribute("style", sanitizeColorString(rawStyle, RED_DARK));
+      }
+    }
+
+    // خصائص SVG مثل fill و stroke
+    ["fill", "stroke", "stop-color", "flood-color", "lighting-color"].forEach((attr) => {
+      if (el.hasAttribute(attr)) {
+        const attrVal = el.getAttribute(attr);
+        if (isForbiddenValue(attrVal)) {
+          const replacement = attr === "fill" && attrVal.toLowerCase().includes("gold") ? WHITE : RED;
+          el.setAttribute(attr, replacement);
+        }
+      }
+    });
+
+    // فحص اللون المحسوب للنصوص والخلفيات والحدود
+    const computed = window.getComputedStyle(el);
+    if (isForbiddenValue(computed.color)) {
+      el.style.color = RED_DARK;
+    }
+    if (isForbiddenValue(computed.backgroundColor)) {
+      el.style.backgroundColor = WHITE;
+    }
+    if (isForbiddenValue(computed.borderColor)) {
+      el.style.borderColor = RED;
+    }
+  });
+
+  // 3. تنظيف قواعد <style> المكتوبة في الصفحة
+  document.querySelectorAll("style").forEach((styleTag) => {
+    if (isForbiddenValue(styleTag.textContent)) {
+      styleTag.textContent = sanitizeColorString(styleTag.textContent, RED_DARK);
+    }
+  });
+
+  // 4. مراقبة أي عناصر تُضاف ديناميكياً لاحقاً
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((m) => {
+      m.addedNodes.forEach((node) => {
+        if (node.nodeType === 1) {
+          if (node.hasAttribute && node.hasAttribute("style") && isForbiddenValue(node.getAttribute("style"))) {
+            node.setAttribute("style", sanitizeColorString(node.getAttribute("style"), RED_DARK));
+          }
+          const c = window.getComputedStyle(node);
+          if (isForbiddenValue(c.color)) node.style.color = RED_DARK;
+        }
+      });
+    });
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "fill", "stroke"] });
+})();
 <body>
 <div class="top-bar">
   <div>📅 الأربعاء 9 ديسمبر 2026 — نشرة الصباح</div>
