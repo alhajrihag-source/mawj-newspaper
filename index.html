@@ -1,3 +1,1134 @@
+إليك الكود الكامل للملف (index.html) الخاص بـ إذاعة وصحيفة الموج | AL-MAWJ PRESS — النشرة الدولية – الثلاثاء 15 ديسمبر 2026، جاهزاً للنسخ أو الحفظ مباشرة بنفس التصميم الأبيض والأحمر الكندي المعتمد:
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إذاعة وصحيفة الموج | AL-MAWJ PRESS - النشرة الدولية – الثلاثاء 15 ديسمبر 2026</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        mawj: {
+                            red: '#D80621',       /* الأحمر الكندي الصريح */
+                            crimson: '#B91C1C',   /* أحمر قانٍ */
+                            darkRed: '#880818',   /* أحمر داكن للتباين */
+                            ink: '#2B090C',       /* لون النصوص الأساسي المائل للأحمر الداكن جداً */
+                            blush: '#FFF5F5',     /* خلفية بيضاء مشربة بالأحمر الخفيف */
+                            softRed: '#FEE2E2',   /* حدود ولمسات حمراء فاتحة */
+                            white: '#FFFFFF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- خطوط عربية صحفية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* تخصيص شريط التمرير باللونين الأحمر والأبيض */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF5F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D80621;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #991B1B;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* حركة الموجات الإذاعية في الخلفية */
+        @keyframes radioWaveMove {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-25px); }
+            100% { transform: translateX(0); }
+        }
+        .animate-wave-slow {
+            animation: radioWaveMove 9s ease-in-out infinite;
+        }
+        .animate-wave-fast {
+            animation: radioWaveMove 6s ease-in-out infinite reverse;
+        }
+
+        /* حركة نبض مؤشر البث الإذاعي الحي */
+        @keyframes equalizerBar {
+            0%, 100% { height: 6px; }
+            50% { height: 18px; }
+        }
+        .eq-bar-1 { animation: equalizerBar 0.8s ease-in-out infinite; }
+        .eq-bar-2 { animation: equalizerBar 0.6s ease-in-out infinite 0.2s; }
+        .eq-bar-3 { animation: equalizerBar 0.9s ease-in-out infinite 0.4s; }
+        .eq-bar-4 { animation: equalizerBar 0.7s ease-in-out infinite 0.1s; }
+
+        /* حركة شريط الأخبار العاجلة */
+        @keyframes tickerFade {
+            0% { opacity: 0; transform: translateY(6px); }
+            12% { opacity: 1; transform: translateY(0); }
+            88% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-6px); }
+        }
+        .ticker-animate {
+            animation: tickerFade 5.5s ease-in-out infinite;
+        }
+
+        /* تدرج أحمر معدني لامع للشعار */
+        .logo-glossy-shadow {
+            filter: drop-shadow(0 6px 14px rgba(216, 6, 33, 0.22));
+        }
+    </style>
+</head>
+<body class="bg-white text-mawj-ink font-sans antialiased relative overflow-x-hidden selection:bg-mawj-red selection:text-white">
+
+    <!-- خلفية الموجات الإذاعية الثابتة والمتحركة عبر الصفحة بالكامل (أبيض وأحمر نقي) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-45">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <pattern id="radio-grid" width="120" height="120" patternUnits="userSpaceOnUse">
+                    <path d="M 0 60 Q 30 25, 60 60 T 120 60" fill="none" stroke="#FEE2E2" stroke-width="1.5"/>
+                    <path d="M 0 90 Q 30 55, 60 90 T 120 90" fill="none" stroke="#FECACA" stroke-width="1" stroke-dasharray="4 4"/>
+                    <circle cx="60" cy="60" r="2" fill="#FCA5A5"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#radio-grid)"/>
+        </svg>
+    </div>
+
+    <!-- 1. الشريط العلوي (Top Bar): التاريخ، إصدار العدد، وساعة شرق كندا ومؤشر البث الإذاعي -->
+    <div class="relative z-20 bg-mawj-red text-white border-b-2 border-mawj-crimson">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            
+            <!-- التاريخ والعدد الدولي -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                <div class="flex items-center gap-1.5 font-bold">
+                    <i class="fa-regular fa-calendar-check text-white"></i>
+                    <span>الثلاثاء 15 ديسمبر 2026</span>
+                </div>
+                <span class="opacity-60">|</span>
+                <div class="flex items-center gap-1.5 bg-white/15 px-2.5 py-0.5 rounded-full font-semibold">
+                    <i class="fa-solid fa-maple-leaf text-white"></i>
+                    <span>النشرة الدولية – إصدار من كندا</span>
+                </div>
+            </div>
+
+            <!-- مؤشر البث الإذاعي + ساعة شرق كندا (تورونتو / أوتاوا) -->
+            <div class="flex items-center gap-3 sm:gap-4 mr-auto sm:mr-0">
+                <div class="flex items-center gap-2 bg-white text-mawj-red px-3 py-0.5 rounded-full font-extrabold text-xs shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-mawj-red animate-ping"></span>
+                    <span>بث مباشر • ON AIR</span>
+                </div>
+
+                <div class="flex items-center gap-2 bg-mawj-darkRed/70 px-3 py-0.5 rounded-full border border-white/25">
+                    <i class="fa-regular fa-clock text-white text-xs"></i>
+                    <span class="hidden md:inline text-white/90">توقيت شرق كندا (أوتاوا/تورونتو):</span>
+                    <span id="canada-clock" class="font-mono font-extrabold text-white tracking-wider dir-ltr">--:--:--</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. الترويسة الرئيسية (Header) مع الشعار والموجات الإذاعية المتحركة -->
+    <header class="relative z-10 bg-white border-b-2 border-mawj-red overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <svg class="w-[110%] -right-[5%] h-full opacity-20 animate-wave-slow" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="none">
+                <path d="M0,120 C240,30 480,210 720,120 C960,30 1200,210 1440,120" stroke="#D80621" stroke-width="3" fill="none"/>
+                <path d="M0,150 C300,60 600,240 900,150 C1150,75 1300,190 1440,150" stroke="#D80621" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
+            </svg>
+            <svg class="w-[110%] -left-[5%] h-full opacity-15 animate-wave-fast absolute top-0" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="none">
+                <path d="M0,90 C320,190 640,10 960,110 C1200,180 1320,60 1440,90" stroke="#B91C1C" stroke-width="2.5" fill="none"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                
+                <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-right">
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 logo-glossy-shadow">
+                        <svg viewBox="0 0 260 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="canadianRedGloss" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FF2A42"/>
+                                    <stop offset="45%" stop-color="#D80621"/>
+                                    <stop offset="100%" stop-color="#990014"/>
+                                </linearGradient>
+                                <linearGradient id="redHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+                                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="10" y="10" width="240" height="240" rx="46" fill="#FFFFFF" stroke="url(#canadianRedGloss)" stroke-width="9"/>
+                            <path d="M 38 30 L 38 230" stroke="url(#canadianRedGloss)" stroke-width="11" stroke-linecap="round"/>
+                            <path d="M 222 46 L 222 230" stroke="url(#canadianRedGloss)" stroke-width="11" stroke-linecap="round"/>
+                            <circle cx="212" cy="30" r="11" fill="url(#canadianRedGloss)"/>
+                            <circle cx="209" cy="27" r="3.5" fill="#FFFFFF" opacity="0.6"/>
+                            <path d="M 76 54 A 58 58 0 0 0 76 146" fill="none" stroke="url(#canadianRedGloss)" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M 94 70 A 38 38 0 0 0 94 130" fill="none" stroke="url(#canadianRedGloss)" stroke-width="9" stroke-linecap="round"/>
+                            <path d="M 184 54 A 58 58 0 0 1 184 146" fill="none" stroke="url(#canadianRedGloss)" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M 166 70 A 38 38 0 0 1 166 130" fill="none" stroke="url(#canadianRedGloss)" stroke-width="9" stroke-linecap="round"/>
+                            <line x1="130" y1="122" x2="130" y2="178" stroke="url(#canadianRedGloss)" stroke-width="9" stroke-linecap="round"/>
+                            <circle cx="130" cy="100" r="27" fill="url(#canadianRedGloss)"/>
+                            <circle cx="130" cy="88" r="18" fill="url(#redHighlight)"/>
+                            <path d="M130 78 L133.5 86 L141 84.5 L137.5 92 L144 95 L141.5 98.5 L143.5 103 L135 102 L135.5 106 L131.2 106 L131.2 114 L128.8 114 L128.8 106 L124.5 106 L125 102 L116.5 103 L118.5 98.5 L116 95 L122.5 92 L119 84.5 L126.5 86 Z" fill="#FFFFFF"/>
+                            <polyline points="56,178 86,178 98,158 112,196 130,178 148,196 162,158 174,178 204,178" fill="none" stroke="url(#canadianRedGloss)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="56" y1="211" x2="82" y2="211" stroke="#D80621" stroke-width="2"/>
+                            <text x="130" y="215" text-anchor="middle" fill="#D80621" font-family="Tajawal, sans-serif" font-weight="800" font-size="13.5">إذاعة • صحيفة</text>
+                            <line x1="178" y1="211" x2="204" y2="211" stroke="#D80621" stroke-width="2"/>
+                            <text x="130" y="231" text-anchor="middle" fill="#B91C1C" font-family="Arial, sans-serif" font-weight="900" font-size="9.5" letter-spacing="0.4">AL-MAWJ RADIO • NEWSPAPER</text>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-mawj-blush border border-mawj-red/30 text-mawj-red px-3 py-1 rounded-full text-xs font-extrabold mb-2">
+                            <span class="flex items-end gap-0.5 h-4">
+                                <span class="w-1 bg-mawj-red rounded-full eq-bar-1"></span>
+                                <span class="w-1 bg-mawj-red rounded-full eq-bar-2"></span>
+                                <span class="w-1 bg-mawj-red rounded-full eq-bar-3"></span>
+                                <span class="w-1 bg-mawj-red rounded-full eq-bar-4"></span>
+                            </span>
+                            <span>صحيفة الموج.. نرصد الحدث ونربط الصورة بالسياق.</span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-black text-mawj-red tracking-tight leading-tight font-serif">
+                            صحيفة الموج <span class="text-mawj-ink font-sans font-extrabold text-xl sm:text-3xl">| AL-MAWJ PRESS</span>
+                        </h1>
+
+                        <div class="mt-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4 text-xs sm:text-sm font-bold text-mawj-ink">
+                            <span class="bg-mawj-red text-white px-3 py-1 rounded-lg">النشرة الدولية – الثلاثاء 15 ديسمبر 2026</span>
+                            <span class="text-mawj-red">•</span>
+                            <span class="border border-mawj-red/40 bg-white px-3 py-1 rounded-lg text-mawj-red">إصدار دولي – كندا</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة رئيس التحرير ومشغل البث الإذاعي -->
+                <div class="flex flex-col items-center lg:items-end gap-3 shrink-0 w-full lg:w-auto">
+                    <div class="bg-white border-2 border-mawj-red rounded-2xl px-5 py-3 shadow-sm flex items-center gap-3.5 w-full sm:w-auto justify-center">
+                        <div class="w-11 h-11 rounded-full bg-mawj-red text-white flex items-center justify-center font-serif font-bold text-xl shadow">
+                            ز
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[11px] font-extrabold text-mawj-red block">إعداد وتقديم</span>
+                            <span class="text-base sm:text-lg font-black text-mawj-ink">زاد الهاجري</span>
+                        </div>
+                    </div>
+
+                    <button id="radio-stream-btn" onclick="toggleRadioBroadcast()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-mawj-blush hover:bg-mawj-red text-mawj-red hover:text-white border-2 border-mawj-red font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer shadow-sm">
+                        <i id="radio-btn-icon" class="fa-solid fa-radio"></i>
+                        <span id="radio-btn-text">استمع لموجز إذاعة الموج الصوتي</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. شريط الأخبار العاجلة المتحرك -->
+    <div class="relative z-20 bg-mawj-red text-white border-b-2 border-mawj-darkRed shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 overflow-hidden flex-1">
+                <span class="inline-flex items-center gap-1.5 bg-white text-mawj-red text-xs font-black px-3 py-1 rounded-lg shrink-0 shadow">
+                    <span class="w-2 h-2 rounded-full bg-mawj-red animate-ping"></span>
+                    عاجل الموج
+                </span>
+                <div class="overflow-hidden flex-1 cursor-pointer" onclick="openBreakingArticle()">
+                    <p id="breaking-news-text" class="text-xs sm:text-sm font-bold text-white truncate hover:underline">
+                        كارني يشارك في قمة مجموعة العشرين بميامي لبحث النمو الاقتصادي والطاقة والذكاء الاصطناعي وسلاسل الإمداد...
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="prevBreaking()" aria-label="الخبر السابق" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white hover:text-mawj-red flex items-center justify-center text-white transition cursor-pointer">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+                <button onclick="nextBreaking()" aria-label="الخبر التالي" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white hover:text-mawj-red flex items-center justify-center text-white transition cursor-pointer">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. شريط التنقل وتصفية الأقسام + البحث الفوري -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-mawj-softRed shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-mawj-red">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                    <span>الأقسام الدولية (7 أقسام • 40 خبراً):</span>
+                </div>
+
+                <div class="relative w-full md:w-80 shrink-0">
+                    <input type="text" id="live-search" placeholder="ابحث في الأخبار الـ 40 أو الدول أو الأسماء..." 
+                        class="w-full bg-mawj-blush text-mawj-ink placeholder-mawj-red/50 text-sm font-medium rounded-xl pr-10 pl-8 py-2 border-2 border-mawj-red/30 focus:border-mawj-red focus:bg-white focus:outline-none transition">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-mawj-red text-sm"></i>
+                    <button id="clear-search" onclick="clearSearchInput()" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-mawj-red hover:text-mawj-darkRed cursor-pointer">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+    </nav>
+
+    <!-- 5. المحتوى الرئيسي -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- افتتاحية اليوم -->
+        <section class="bg-white border-2 border-mawj-red rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 left-0 h-1.5 bg-mawj-red"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-mawj-red text-white font-black text-xs sm:text-sm px-3.5 py-1 rounded-xl shadow-sm">
+                        افتتاحية اليوم
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-mawj-red font-serif">
+                        كندا في قلب مجموعة العشرين
+                    </h2>
+                </div>
+                <button onclick="speakEditorial()" class="inline-flex items-center gap-2 bg-mawj-blush hover:bg-mawj-red text-mawj-red hover:text-white border border-mawj-red font-extrabold text-xs px-3.5 py-1.5 rounded-xl transition cursor-pointer">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>استمع للافتتاحية</span>
+                </button>
+            </div>
+            <div class="space-y-3 text-base sm:text-[17px] text-mawj-ink leading-relaxed font-medium border-r-4 border-mawj-red pr-4">
+                <p>تأتي مشاركة كندا في قمة مجموعة العشرين بميامي بقيادة رئيس الوزراء مارك كارني، وسط تحولات اقتصادية وسياسية متسارعة، تسعى خلالها أوتاوا إلى تعزيز حضورها الدولي وتنويع شراكاتها التجارية، في ظل التوترات التجارية مع الولايات المتحدة.</p>
+                <p>وتتصدر ملفات التجارة والطاقة والذكاء الاصطناعي أجندة القمة، بالتزامن مع استمرار الحرب في أوكرانيا وتصاعد التوترات الدولية. وفي هذه النشرة، نبدأ بأبرز أخبار كندا ومشاركتها في القمة، ثم نتابع أهم التطورات الدولية والاقتصادية والرياضية.</p>
+                <p class="font-extrabold text-mawj-red pt-1">صحيفة الموج.. نرصد الحدث ونربط الصورة بالسياق.</p>
+            </div>
+        </section>
+
+        <!-- شريط إحصائي سريع للعدد -->
+        <div class="bg-white border-2 border-mawj-red/20 rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-mawj-red"></span>
+                <h2 id="current-view-title" class="text-lg sm:text-xl font-black text-mawj-ink">
+                    جميع ملفات النشرة الدولية (40 خبراً في 7 أقسام)
+                </h2>
+            </div>
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-mawj-red bg-mawj-blush px-3.5 py-1.5 rounded-xl border border-mawj-red/20">
+                <span>المواد المعروضة:</span>
+                <span id="visible-count" class="font-black text-base">40</span>
+                <span>خبراً</span>
+            </div>
+        </div>
+
+        <!-- حاوية عرض الأقسام والأخبار -->
+        <div id="news-sections-container" class="space-y-10"></div>
+
+        <!-- حالة عدم وجود نتائج بحث -->
+        <div id="empty-state" class="hidden bg-white border-2 border-mawj-red rounded-3xl p-12 text-center shadow-sm">
+            <div class="w-16 h-16 rounded-full bg-mawj-blush border-2 border-mawj-red text-mawj-red flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3 class="text-xl font-black text-mawj-ink mb-2">لا توجد أخبار مطابقة لعبارة البحث</h3>
+            <p class="text-sm text-mawj-ink/70 mb-5">يمكنك مسح نص البحث أو العودة لعرض جميع الأقسام الدولية.</p>
+            <button onclick="resetAllFilters()" class="bg-mawj-red hover:bg-mawj-crimson text-white font-bold text-sm px-6 py-2.5 rounded-xl transition cursor-pointer shadow">
+                عرض كافة الأخبار الـ 40
+            </button>
+        </div>
+
+        <!-- الملف الدولي اليوم + الخلاصة -->
+        <section class="bg-white border-2 border-mawj-red rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 left-0 h-1.5 bg-mawj-red"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-mawj-red text-white font-black text-xs sm:text-sm px-3.5 py-1 rounded-xl shadow-sm">
+                        الملف الدولي اليوم
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-mawj-red font-serif">
+                        قمة العشرين واختبار توازن القوى
+                    </h2>
+                </div>
+                <button onclick="speakInternationalFile()" class="inline-flex items-center gap-2 bg-mawj-blush hover:bg-mawj-red text-mawj-red hover:text-white border border-mawj-red font-extrabold text-xs px-3.5 py-1.5 rounded-xl transition cursor-pointer">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>استمع للملف الدولي</span>
+                </button>
+            </div>
+            <div class="space-y-3.5 text-base sm:text-[17px] text-mawj-ink leading-relaxed font-medium border-r-4 border-mawj-red pr-4">
+                <p>تتجاوز أهمية قمة مجموعة العشرين في ميامي جدول أعمالها الاقتصادي؛ فهي تكشف عن تباينات واضحة بين القوى الكبرى بشأن التجارة والطاقة والحرب في أوكرانيا ومستقبل الذكاء الاصطناعي.</p>
+                <p>بالنسبة إلى كندا، تمثل القمة فرصة لتعزيز الشراكات خارج الولايات المتحدة، خصوصاً مع الهند وأوروبا، وتقليل الاعتماد على سوق واحدة. لكن غياب اجتماع ثنائي مقرر بين كارني وترامب، وعدم التوصل إلى اتفاق تجاري كندي أميركي قبل القمة، يعكسان استمرار التحديات في العلاقة الاقتصادية بين البلدين.</p>
+                <p>وفي الملف الأوروبي، تكشف الخلافات بشأن روسيا وأوكرانيا عن صعوبة بناء موقف دولي موحد، بينما تتنافس الولايات المتحدة وأوروبا على تحديد أولويات الطاقة، بين زيادة إنتاج النفط والغاز والتوسع في مصادر الطاقة المتجددة.</p>
+                <p>أما اقتصادياً، فإن مخاوف فائض النفط وتراجع الأسهم الأميركية والسباق على الذكاء الاصطناعي تضع الأسواق أمام مرحلة من عدم اليقين. وتبقى النتيجة الأهم للقمة مرتبطة بقدرة الدول المشاركة على تحويل التصريحات والاجتماعات إلى تفاهمات عملية.</p>
+            </div>
+            <div class="mt-6 bg-mawj-blush border-2 border-mawj-red/30 rounded-2xl p-4 sm:p-5">
+                <p class="text-sm sm:text-base font-extrabold text-mawj-ink leading-relaxed">
+                    <span class="text-mawj-red font-black">الخلاصة: </span>العالم أمام مرحلة تتداخل فيها المنافسة التجارية مع الحسابات السياسية والأمنية، وكندا تحاول تثبيت موقعها كشريك دولي مستقل، لا يقتصر دوره على علاقته التقليدية بالولايات المتحدة.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. التذييل الرسمي (Footer) -->
+    <footer class="relative z-10 bg-mawj-red text-white border-t-4 border-mawj-darkRed mt-16 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 1440 200" fill="none" preserveAspectRatio="none">
+                <path d="M0,100 Q360,20 720,100 T1440,100" stroke="#FFFFFF" stroke-width="4" fill="none"/>
+                <path d="M0,140 Q360,60 720,140 T1440,140" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/25">
+                
+                <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-right">
+                    <div class="w-20 h-20 bg-white rounded-2xl p-1.5 shadow-lg shrink-0">
+                        <svg viewBox="0 0 260 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="10" width="240" height="240" rx="44" fill="#FFFFFF" stroke="#D80621" stroke-width="10"/>
+                            <path d="M 38 30 L 38 230" stroke="#D80621" stroke-width="12" stroke-linecap="round"/>
+                            <path d="M 222 46 L 222 230" stroke="#D80621" stroke-width="12" stroke-linecap="round"/>
+                            <circle cx="212" cy="30" r="12" fill="#D80621"/>
+                            <path d="M 76 54 A 58 58 0 0 0 76 146" fill="none" stroke="#D80621" stroke-width="11" stroke-linecap="round"/>
+                            <path d="M 94 70 A 38 38 0 0 0 94 130" fill="none" stroke="#D80621" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M 184 54 A 58 58 0 0 1 184 146" fill="none" stroke="#D80621" stroke-width="11" stroke-linecap="round"/>
+                            <path d="M 166 70 A 38 38 0 0 1 166 130" fill="none" stroke="#D80621" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="130" y1="122" x2="130" y2="178" stroke="#D80621" stroke-width="10" stroke-linecap="round"/>
+                            <circle cx="130" cy="100" r="28" fill="#D80621"/>
+                            <path d="M130 78 L133.5 86 L141 84.5 L137.5 92 L144 95 L141.5 98.5 L143.5 103 L135 102 L135.5 106 L131.2 106 L131.2 114 L128.8 114 L128.8 106 L124.5 106 L125 102 L116.5 103 L118.5 98.5 L116 95 L122.5 92 L119 84.5 L126.5 86 Z" fill="#FFFFFF"/>
+                            <polyline points="56,178 86,178 98,158 112,196 130,178 148,196 162,158 174,178 204,178" fill="none" stroke="#D80621" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="130" y="218" text-anchor="middle" fill="#D80621" font-family="Tajawal, sans-serif" font-weight="900" font-size="15">إذاعة • صحيفة</text>
+                        </svg>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h3 class="text-2xl sm:text-3xl font-black font-serif text-white">
+                            صحيفة الموج | AL-MAWJ PRESS
+                        </h3>
+                        <p class="text-base sm:text-lg font-bold text-white/95">
+                            صحيفة الموج.. نرصد الحدث ونربط الصورة بالسياق.
+                        </p>
+                        <p class="text-sm font-extrabold bg-white text-mawj-red inline-block px-3.5 py-1 rounded-lg shadow-sm">
+                            إعداد وتقديم: زاد الهاجري
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-3">
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-white text-mawj-red hover:bg-mawj-blush font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>العودة إلى أعلى الصفحة</span>
+                    </button>
+                    <span class="text-xs text-white/90 font-semibold">إصدار دولي – كندا • الثلاثاء 15 ديسمبر 2026</span>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-sm font-bold text-white">
+                جميع الحقوق محفوظة لصحيفة الموج 2026
+            </div>
+        </div>
+    </footer>
+
+    <!-- 7. نافذة القراءة والاستماع الإذاعي المنبثقة (Modal) -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-mawj-ink/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-3xl border-4 border-mawj-red shadow-2xl flex flex-col overflow-hidden">
+            
+            <div class="bg-mawj-red text-white px-6 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-white text-mawj-red font-black text-xs px-3 py-1 rounded-lg" id="modal-section-badge">
+                        القسم
+                    </span>
+                    <span class="text-xs font-bold text-white/90" id="modal-number-badge">
+                        خبر رقم #1
+                    </span>
+                </div>
+                <button onclick="closeArticleModal()" aria-label="إغلاق" class="w-8 h-8 rounded-full bg-white text-mawj-red hover:bg-mawj-blush flex items-center justify-center font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 bg-white">
+                <div class="flex items-start gap-3">
+                    <span class="w-4 h-4 rounded-full bg-mawj-red shrink-0 mt-2 shadow-sm"></span>
+                    <h2 id="modal-title" class="text-xl sm:text-2xl font-black font-serif text-mawj-ink leading-snug">
+                        عنوان الخبر
+                    </h2>
+                </div>
+
+                <div class="bg-mawj-blush border-2 border-mawj-red/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <button id="modal-tts-btn" onclick="toggleModalSpeech()" class="w-11 h-11 rounded-full bg-mawj-red hover:bg-mawj-crimson text-white flex items-center justify-center shadow transition cursor-pointer">
+                            <i id="modal-tts-icon" class="fa-solid fa-play"></i>
+                        </button>
+                        <div>
+                            <span class="text-xs font-black text-mawj-red block">إذاعة الموج • القراءة الصوتية للخبر</span>
+                            <span id="modal-tts-status" class="text-xs font-medium text-mawj-ink/80">اضغط للاستماع إلى نص الخبر بصوت الإذاعة</span>
+                        </div>
+                    </div>
+                    <div id="modal-wave-indicator" class="hidden items-end gap-1 h-5 px-2">
+                        <span class="w-1 bg-mawj-red rounded-full eq-bar-1"></span>
+                        <span class="w-1 bg-mawj-red rounded-full eq-bar-2"></span>
+                        <span class="w-1 bg-mawj-red rounded-full eq-bar-3"></span>
+                        <span class="w-1 bg-mawj-red rounded-full eq-bar-4"></span>
+                        <span class="w-1 bg-mawj-red rounded-full eq-bar-2"></span>
+                    </div>
+                </div>
+
+                <div class="bg-white border-r-4 border-mawj-red pr-4 py-1">
+                    <p id="modal-body" class="text-base sm:text-lg text-mawj-ink leading-loose font-medium">
+                        نص الخبر الكامل
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t border-mawj-softRed flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-mawj-red">
+                    <span>صحيفة الموج | AL-MAWJ PRESS</span>
+                    <span>الثلاثاء 15 ديسمبر 2026 • إعداد وتقديم: زاد الهاجري</span>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-mawj-blush border-t border-mawj-softRed flex items-center justify-between gap-3">
+                <button onclick="copyModalNews()" class="inline-flex items-center gap-2 bg-white hover:bg-mawj-red text-mawj-red hover:text-white border border-mawj-red font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copy-btn-label">نسخ نص الخبر</span>
+                </button>
+
+                <button onclick="closeArticleModal()" class="bg-mawj-red hover:bg-mawj-crimson text-white font-bold text-xs sm:text-sm px-5 py-2 rounded-xl transition cursor-pointer">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const newsSections = [
+            {
+                order: "أولاً",
+                category: "كندا",
+                items: [
+                    {
+                        num: 1,
+                        title: "كارني يشارك في قمة مجموعة العشرين بميامي",
+                        body: "يشارك رئيس الوزراء الكندي مارك كارني في قمة مجموعة العشرين بالولايات المتحدة، لبحث النمو الاقتصادي والطاقة والذكاء الاصطناعي وسلاسل الإمداد، وتعزيز الشراكات التجارية الدولية."
+                    },
+                    {
+                        num: 2,
+                        title: "كارني يعقد اجتماعات مع قادة الهند وأستراليا وألمانيا والاتحاد الأوروبي",
+                        body: "يتضمن جدول رئيس الوزراء الكندي لقاءات ثلاثية مع قادة الهند وأستراليا، ومسؤولي الاتحاد الأوروبي، إلى جانب اجتماع ثنائي مع المستشار الألماني فريدريش ميرتس."
+                    },
+                    {
+                        num: 3,
+                        title: "لا اجتماع ثنائياً مقرراً بين كارني وترامب",
+                        body: "لم يُدرج اجتماع منفرد بين رئيس الوزراء الكندي والرئيس الأميركي على جدول القمة حتى الآن، رغم مشاركتهما في جلسات العمل والاجتماعات الجماعية."
+                    },
+                    {
+                        num: 4,
+                        title: "اتفاق التجارة الكندي الأميركي لا يزال متعثراً",
+                        body: "لم تتوصل أوتاوا وواشنطن إلى اتفاق تجاري مؤقت قبل انطلاق قمة العشرين، فيما تستمر الاتصالات بين الجانبين بشأن الخلافات التجارية."
+                    },
+                    {
+                        num: 5,
+                        title: "طيارو شركة بورتر إيرلاينز يصدرون إشعاراً بالإضراب",
+                        body: "أصدر اتحاد طياري الشركة إشعاراً مدته 72 ساعة، وسط استمرار المفاوضات بشأن العقد الأول للطيارين، فيما قالت الشركة إنها لا تتوقع اضطراب الرحلات في الوقت الحالي."
+                    },
+                    {
+                        num: 6,
+                        title: "وفاة رئيس الوزراء الكندي الأسبق بول مارتن عن 88 عاماً",
+                        body: "تتواصل ردود الفعل في كندا على وفاة رئيس الوزراء الأسبق بول مارتن، الذي ارتبط اسمه بإدارة المالية العامة وتقليص العجز وتعزيز السياسات الاجتماعية."
+                    },
+                    {
+                        num: 7,
+                        title: "بريتيش كولومبيا تغلق كلية مهنية خاصة",
+                        body: "ألغت الجهات التنظيمية في المقاطعة اعتماد كلية غرانفيل، بعد تحقيقات أشارت إلى تقديم معلومات مضللة للمفتشين."
+                    },
+                    {
+                        num: 8,
+                        title: "أوتاوا تستعد للاعتذار لشعب الإنّو في لابرادور",
+                        body: "تستعد الحكومة الكندية لتقديم اعتذار رسمي لشعب الإنّو، في خطوة تتصل بمراجعة العلاقة التاريخية بين الحكومة والسكان الأصليين."
+                    },
+                    {
+                        num: 9,
+                        title: "الجمعية الطبية الكندية تطلق مختبراً لاختبار الذكاء الاصطناعي",
+                        body: "أعلنت الجمعية الطبية الكندية استثمار عشرة ملايين دولار لإنشاء مختبر يمتد عمله خمس سنوات، لاختبار أدوات الذكاء الاصطناعي وتقييم استخدامها في قطاع الرعاية الصحية."
+                    },
+                    {
+                        num: 10,
+                        title: "عواصف شتوية واضطرابات في خدمات الكهرباء",
+                        body: "تعمل فرق في نيوفاوندلاند ولابرادور على استعادة الكهرباء بعد عاصفة شتوية، وسط متابعة للأحوال الجوية وتأثيرها على حركة السكان والخدمات."
+                    }
+                ]
+            },
+            {
+                order: "ثانياً",
+                category: "الولايات المتحدة والأميركتان",
+                items: [
+                    {
+                        num: 11,
+                        title: "واشنطن وهانوي توقعان وثيقة تجارية على هامش قمة العشرين",
+                        body: "وقّع الرئيس الأميركي دونالد ترامب والرئيس الفيتنامي تو لام وثيقة تجارية قال ترامب إنها تمهد لإزالة الرسوم الفيتنامية على السلع الأميركية وتعزيز العلاقات الاقتصادية."
+                    },
+                    {
+                        num: 12,
+                        title: "تقدم في المحادثات التجارية بين الولايات المتحدة والهند",
+                        body: "شهدت قمة العشرين إعلان تقدم في المسار التجاري بين واشنطن ونيودلهي، مع حديث عن إطار تفاهم مؤقت، دون اعتبار ذلك اتفاقاً نهائياً مكتملاً."
+                    },
+                    {
+                        num: 13,
+                        title: "المكسيك والولايات المتحدة تفشلان في التوصل إلى اتفاق تجاري مؤقت",
+                        body: "أعلنت الرئيسة المكسيكية كلاوديا شينباوم عدم التوصل إلى اتفاق قبل القمة، مع توقع استئناف المفاوضات الأسبوع المقبل بشأن الرسوم والسيارات والتجارة الثنائية."
+                    },
+                    {
+                        num: 14,
+                        title: "فنزويلا تعلن عفواً عن أكثر من ألف محتجز",
+                        body: "أعلنت الرئيسة الفنزويلية المؤقتة ديلسي رودريغيز عفواً رئاسياً عن أكثر من ألف شخص، قالت إنهم حوكموا أو أدينوا في قضايا مرتبطة بالعنف السياسي."
+                    },
+                    {
+                        num: 15,
+                        title: "كولومبيا تعلن خفض الإنفاق وقطع العلاقات مع كوبا ونيكاراغوا",
+                        body: "أعلنت الحكومة الكولومبية خفض الإنفاق العام بنحو 3.2 تريليون بيزو، في محاولة لاحتواء العجز، كما أعلنت قطع العلاقات الدبلوماسية مع كوبا ونيكاراغوا."
+                    },
+                    {
+                        num: 16,
+                        title: "واشنطن تطلب ترحيل عراقي متهم بصلات مع تنظيم القاعدة",
+                        body: "طلبت وزارة العدل الأميركية من محكمة اتحادية مختصة النظر في ترحيل مقيم عراقي دائم، تتهمه السلطات بارتباطات مع خلية تابعة لتنظيم القاعدة. وتبقى الاتهامات محل إجراءات قانونية."
+                    },
+                    {
+                        num: 17,
+                        title: "الولايات المتحدة توجه انتقادات حادة للأمين العام للأمم المتحدة",
+                        body: "وجهت واشنطن انتقادات إلى الأمين العام للأمم المتحدة أنطونيو غوتيريش، متهمة إدارته بعدم الفاعلية والإضرار بالعلاقات مع الولايات المتحدة، مع اقتراب انتهاء ولايته."
+                    },
+                    {
+                        num: 18,
+                        title: "لولا يحذر من استخدام الرسوم التجارية أداة للضغط السياسي",
+                        body: "حذر الرئيس البرازيلي لويس إيناسيو لولا دا سيلفا من توظيف التعريفات الجمركية بصورة تمييزية، معتبراً أن ذلك يهدد استقرار التجارة الدولية."
+                    }
+                ]
+            },
+            {
+                order: "ثالثاً",
+                category: "أوروبا وروسيا وأوكرانيا",
+                items: [
+                    {
+                        num: 19,
+                        title: "الاتحاد الأوروبي يتفق على حزمة عقوبات جديدة ضد روسيا",
+                        body: "اتفق الاتحاد الأوروبي على الحزمة الثانية والعشرين من العقوبات، التي تستهدف أكثر من 160 فرداً وكياناً، وتشمل قطاعات مالية وتقنية وصناعية مرتبطة بالحرب على أوكرانيا."
+                    },
+                    {
+                        num: 20,
+                        title: "بريطانيا تتهم جهاز الأمن الروسي بهجوم إلكتروني على قطاع الطاقة",
+                        body: "قال رئيس الوزراء البريطاني آندي بورنهام إن بلاده تعتقد بدرجة عالية أن جهاز الأمن الفيدرالي الروسي يقف وراء هجوم إلكتروني استهدف جهة صغيرة في قطاع الطاقة البريطاني. ونفت موسكو الاتهامات."
+                    },
+                    {
+                        num: 21,
+                        title: "قادة غربيون يضغطون على موسكو لإنهاء الحرب في أوكرانيا",
+                        body: "شهدت اجتماعات مجموعة العشرين انتقادات أوروبية لروسيا، مع دعوات للرئيس فلاديمير بوتين لإنهاء الحرب، في ظل استمرار الخلافات بين واشنطن وعدد من حلفائها حول مسار التسوية."
+                    },
+                    {
+                        num: 22,
+                        title: "بوتين يشارك في اجتماعات القمة عن بُعد ويدافع عن موقف موسكو",
+                        body: "شارك الرئيس الروسي عبر الاتصال المرئي، مؤكداً استعداد بلاده للتعاون مع الولايات المتحدة وأوروبا، ومكرراً رفضه تحميل روسيا وحدها مسؤولية الحرب."
+                    },
+                    {
+                        num: 23,
+                        title: "أوكرانيا تحذر من تأخر إمدادات صواريخ الدفاع الجوي",
+                        body: "قال الرئيس فولوديمير زيلينسكي إن إمدادات صواريخ الاعتراض الخاصة بمنظومات الدفاع الجوي NASAMS تواجه تأخيرات قد تمتد إلى أوائل عام 2027."
+                    },
+                    {
+                        num: 24,
+                        title: "إعلان تفاهم بشأن وقف إطلاق النار خلال عطلات نهاية العام",
+                        body: "أفادت تقارير بأن روسيا وأوكرانيا أكدتا التوصل إلى تفاهم بشأن وقف مؤقت لإطلاق النار خلال عطلات نهاية العام، في تطور يبقى اختباره مرتبطاً بالتزام الطرفين على الأرض."
+                    },
+                    {
+                        num: 25,
+                        title: "محادثات أميركية تركية بشأن عودة أنقرة إلى برنامج إف-35",
+                        body: "بحث الرئيس الأميركي دونالد ترامب والرئيس التركي رجب طيب أردوغان ملف الطائرات إف-35، وسط حديث أميركي عن استعداد تركيا لمعالجة الخلاف المتعلق بمنظومة الدفاع الروسية إس-400."
+                    }
+                ]
+            },
+            {
+                order: "رابعاً",
+                category: "الشرق الأوسط والخليج",
+                items: [
+                    {
+                        num: 26,
+                        title: "اعتراض صاروخ أُطلق باتجاه الرياض",
+                        body: "أعلن التحالف العسكري اعتراض وتدمير صاروخ باليستي أُطلق باتجاه العاصمة السعودية، فيما أفادت السلطات بعدم تسجيل أضرار أو إصابات، وقالت إن التحذير الأمني انتهى."
+                    },
+                    {
+                        num: 27,
+                        title: "إسرائيل تعلن استهداف بنية تحتية لحزب الله شرقي لبنان",
+                        body: "قال الجيش الإسرائيلي إنه استهدف مواقع في منطقة البقاع، مدعياً ارتباطها بحزب الله، بينما لم يصدر تأكيد مستقل فوري بشأن طبيعة المواقع المستهدفة."
+                    },
+                    {
+                        num: 28,
+                        title: "إيران تتحدث عن تعرض ناقلات نفط لألغام في مضيق هرمز",
+                        body: "قالت البحرية التابعة للحرس الثوري الإيراني إن خمس ناقلات تعرضت لحوادث وحرائق مرتبطة بألغام بحرية في المضيق. ولم تتمكن رويترز من التحقق بصورة مستقلة من الرواية الإيرانية."
+                    },
+                    {
+                        num: 29,
+                        title: "تطورات ميدانية جديدة في قطاع غزة",
+                        body: "أفادت تقارير صحفية بوقوع قتلى جراء ضربات إسرائيلية في غزة، وسط استمرار التوترات رغم ترتيبات وقف إطلاق النار، وتزايد المخاوف بشأن الوضع الإنساني."
+                    },
+                    {
+                        num: 30,
+                        title: "اليمن: تقارير عن سقوط ضحايا في مركز احتجاز بمحافظة صعدة",
+                        body: "قال مسؤول حوثي إن غارة جوية استهدفت مركز احتجاز في صعدة وأسفرت عن سقوط قتلى ومصابين. وأوضحت وكالة أسوشيتد برس أنها لم تتمكن من التحقق بصورة مستقلة من هذه الرواية."
+                    },
+                    {
+                        num: 31,
+                        title: "الأمم المتحدة تبحث مستقبل قوات حفظ السلام في جنوب لبنان",
+                        body: "يتضمن مشروع قرار فرنسي في مجلس الأمن إنهاء مهمة قوة الأمم المتحدة المؤقتة في لبنان «يونيفيل» بنهاية ديسمبر، مع استمرار بعض مهام المتابعة خلال فترة الانسحاب، على أن يُبحث شكل الدعم الدولي اللاحق للبنان في العام المقبل."
+                    },
+                    {
+                        num: 32,
+                        title: "إيران تمدد إجراءات الإغلاق وسط ضغوط الطاقة والصحة",
+                        body: "أفادت تقارير بأن السلطات الإيرانية مددت إغلاقات على مستوى البلاد وإجراءات التعليم عن بُعد، في إطار مساعٍ لترشيد استهلاك الوقود والتعامل مع تفشي الإنفلونزا."
+                    }
+                ]
+            },
+            {
+                order: "خامساً",
+                category: "آسيا وأفريقيا",
+                items: [
+                    {
+                        num: 33,
+                        title: "كوريا الشمالية تعتزم مراجعة خططها النووية",
+                        body: "ذكرت وسائل إعلام رسمية في كوريا الشمالية أن بيونغ يانغ تعتزم مراجعة أهداف تعزيز قدراتها النووية، مشيرة إلى ما تصفه بتهديدات من الولايات المتحدة وكوريا الجنوبية واليابان."
+                    },
+                    {
+                        num: 34,
+                        title: "وفاة زعيم السكان الأصليين البرازيلي راؤوني",
+                        body: "توفي راؤوني ميتوكتيري، أحد أبرز المدافعين عن غابات الأمازون وحقوق السكان الأصليين، بعد مسيرة دولية طويلة في مجال حماية البيئة."
+                    },
+                    {
+                        num: 35,
+                        title: "الاقتصاد الصيني يواجه ضغوطاً مع اقتراب نهاية العام",
+                        body: "تشير تقارير اقتصادية إلى اعتماد متزايد على الصادرات في دعم الاقتصاد الصيني، في وقت لا يزال فيه ضعف الطلب المحلي والاستثمار يمثلان تحدياً للنمو."
+                    }
+                ]
+            },
+            {
+                order: "سادساً",
+                category: "الاقتصاد والطاقة والتكنولوجيا",
+                items: [
+                    {
+                        num: 36,
+                        title: "النفط يتراجع مع مخاوف فائض المعروض العالمي",
+                        body: "انخفض خام برنت إلى نحو 84.61 دولار للبرميل، وتراجع خام غرب تكساس الوسيط إلى نحو 77.49 دولار، وسط مخاوف من زيادة المعروض في عام 2027، رغم خفض السعودية إنتاجها في نوفمبر."
+                    },
+                    {
+                        num: 37,
+                        title: "أسهم وول ستريت تتراجع والدولار يسجل مستوى مرتفعاً",
+                        body: "أنهت المؤشرات الأميركية الرئيسية جلسة الاثنين على انخفاض تجاوز واحداً في المئة، وسط مخاوف مرتبطة باستثمارات الذكاء الاصطناعي، بينما ارتفع الدولار إلى أعلى مستوى له منذ نحو 21 شهراً."
+                    },
+                    {
+                        num: 38,
+                        title: "غوغل تطلق مساعد Gemini لتنفيذ مهام يومية",
+                        body: "أعلنت غوغل إطلاق وكيل ذكاء اصطناعي جديد قادر على تنظيم البريد الإلكتروني والمواعيد ومقارنة الأسعار ومتابعة العروض، مع اشتراط موافقة المستخدم على إجراءات مثل إرسال الرسائل وإتمام المشتريات."
+                    },
+                    {
+                        num: 39,
+                        title: "آبل تؤجل إطلاق ميزات ذكاء اصطناعي في ساعاتها",
+                        body: "أرجأت آبل طرح ميزتين للذكاء الاصطناعي في ساعاتها الذكية، وسط مخاوف تتعلق بالخصوصية والحاجة إلى تحسين التقنية، وفق ما نقلته رويترز عن تقرير لبلومبرغ."
+                    }
+                ]
+            },
+            {
+                order: "سابعاً",
+                category: "الرياضة",
+                items: [
+                    {
+                        num: 40,
+                        title: "نتائج بارزة في كرة القدم الأوروبية",
+                        body: "شهدت منافسات نهاية الأسبوع انتصارات لعدد من الأندية الأوروبية؛ إذ فاز أرسنال على بورنموث 4-1، وتغلب كريستال بالاس على مانشستر يونايتد 2-1، وفاز ريال مدريد على أوساسونا 5-1، فيما خسر بايرن ميونيخ أمام هوفنهايم 3-1. كما فاز هاري كين بجائزة شخصية العام الرياضية من هيئة الإذاعة البريطانية BBC."
+                    }
+                ]
+            }
+        ];
+
+        const allCategories = ["الكل", ...newsSections.map(s => s.category)];
+
+        const flatNewsList = newsSections.flatMap(sec => 
+            sec.items.map(item => ({
+                ...item,
+                sectionOrder: sec.order,
+                category: sec.category
+            }))
+        );
+
+        let selectedCategory = "الكل";
+        let searchQuery = "";
+        let breakingIdx = 0;
+        let activeModalItem = null;
+        let isRadioPlaying = false;
+
+        function updateCanadaClock() {
+            const now = new Date();
+            try {
+                const formatter = new Intl.DateTimeFormat('en-GB', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false,
+                    timeZone: 'America/Toronto'
+                });
+                document.getElementById('canada-clock').textContent = formatter.format(now);
+            } catch (e) {
+                document.getElementById('canada-clock').textContent = now.toTimeString().split(' ')[0];
+            }
+        }
+        updateCanadaClock();
+        setInterval(updateCanadaClock, 1000);
+
+        const breakingTextEl = document.getElementById('breaking-news-text');
+
+        function renderBreakingTicker() {
+            const newsItem = flatNewsList[breakingIdx];
+            breakingTextEl.classList.remove('ticker-animate');
+            void breakingTextEl.offsetWidth;
+            breakingTextEl.textContent = `[${newsItem.category}] ${newsItem.title}: ${newsItem.body}`;
+            breakingTextEl.classList.add('ticker-animate');
+        }
+
+        function nextBreaking() {
+            breakingIdx = (breakingIdx + 1) % flatNewsList.length;
+            renderBreakingTicker();
+        }
+
+        function prevBreaking() {
+            breakingIdx = (breakingIdx - 1 + flatNewsList.length) % flatNewsList.length;
+            renderBreakingTicker();
+        }
+
+        function openBreakingArticle() {
+            const newsItem = flatNewsList[breakingIdx];
+            openNewsModal(newsItem.num);
+        }
+
+        setInterval(nextBreaking, 5500);
+
+        function renderCategoryButtons() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = allCategories.map(cat => {
+                const isActive = cat === selectedCategory;
+                const btnStyle = isActive
+                    ? 'bg-mawj-red text-white border-mawj-red font-extrabold shadow-sm'
+                    : 'bg-white text-mawj-ink border-mawj-red/25 hover:border-mawj-red hover:bg-mawj-blush font-bold';
+                return `
+                    <button onclick="selectCategory('${cat}')" 
+                        class="px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm whitespace-nowrap transition cursor-pointer ${btnStyle}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategoryButtons();
+            renderNewsContent();
+        }
+
+        const searchInput = document.getElementById('live-search');
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            if (searchQuery.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+            renderNewsContent();
+        });
+
+        function clearSearchInput() {
+            searchInput.value = "";
+            searchQuery = "";
+            clearSearchBtn.classList.add('hidden');
+            renderNewsContent();
+        }
+
+        function resetAllFilters() {
+            selectedCategory = "الكل";
+            clearSearchInput();
+            renderCategoryButtons();
+        }
+
+        function renderNewsContent() {
+            const container = document.getElementById('news-sections-container');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('visible-count');
+            const viewTitleEl = document.getElementById('current-view-title');
+
+            const queryLower = searchQuery.toLowerCase();
+            let totalVisibleItems = 0;
+            let sectionsHTML = "";
+
+            newsSections.forEach(section => {
+                if (selectedCategory !== "الكل" && section.category !== selectedCategory) {
+                    return;
+                }
+
+                const matchedItems = section.items.filter(item => {
+                    if (!queryLower) return true;
+                    return (
+                        item.title.toLowerCase().includes(queryLower) ||
+                        item.body.toLowerCase().includes(queryLower) ||
+                        section.category.toLowerCase().includes(queryLower) ||
+                        String(item.num) === queryLower
+                    );
+                });
+
+                if (matchedItems.length === 0) return;
+
+                totalVisibleItems += matchedItems.length;
+
+                const cardsHTML = matchedItems.map(item => `
+                    <article onclick="openNewsModal(${item.num})" 
+                        class="group bg-white rounded-2xl border-2 border-mawj-softRed hover:border-mawj-red p-5 sm:p-6 shadow-sm hover:shadow-lg transition-all duration-200 flex flex-col justify-between cursor-pointer relative overflow-hidden">
+                        
+                        <div class="absolute top-0 right-0 left-0 h-1 bg-mawj-red opacity-80 group-hover:opacity-100"></div>
+
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-mawj-red bg-mawj-blush px-2.5 py-1 rounded-lg border border-mawj-red/20">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-mawj-red inline-block"></span>
+                                    <span>${item.num}. ${section.category}</span>
+                                </span>
+                                <span class="text-mawj-red/60 group-hover:text-mawj-red transition text-xs font-bold">
+                                    <i class="fa-solid fa-volume-high ml-1"></i> استمع / اقرأ
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg sm:text-xl font-black font-serif text-mawj-ink group-hover:text-mawj-red leading-snug mb-3 transition-colors">
+                                ${item.title}
+                            </h3>
+
+                            <p class="text-sm sm:text-[15px] text-mawj-ink/90 leading-relaxed font-medium">
+                                ${item.body}
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-3 border-t border-mawj-softRed flex items-center justify-between text-xs font-bold text-mawj-red">
+                            <span>صحيفة الموج</span>
+                            <span class="inline-flex items-center gap-1 group-hover:translate-x-[-4px] transition-transform">
+                                فتح نافذة القراءة والاستماع
+                                <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                            </span>
+                        </div>
+                    </article>
+                `).join('');
+
+                sectionsHTML += `
+                    <section class="space-y-4">
+                        <div class="flex items-center justify-between border-b-2 border-mawj-red pb-2.5">
+                            <div class="flex items-center gap-3">
+                                <span class="bg-mawj-red text-white font-black text-xs sm:text-sm px-3.5 py-1 rounded-xl shadow-sm">
+                                    ${section.order}
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-black text-mawj-red font-serif">
+                                    ${section.category}
+                                </h3>
+                            </div>
+                            <span class="text-xs font-extrabold text-mawj-red bg-mawj-blush px-3 py-1 rounded-full border border-mawj-red/20">
+                                ${matchedItems.length} ${matchedItems.length === 1 ? 'خبر' : 'أخبار'}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${cardsHTML}
+                        </div>
+                    </section>
+                `;
+            });
+
+            countEl.textContent = totalVisibleItems;
+
+            if (selectedCategory === "الكل" && !searchQuery) {
+                viewTitleEl.textContent = "جميع ملفات النشرة الدولية (40 خبراً في 7 أقسام)";
+            } else if (selectedCategory !== "الكل" && !searchQuery) {
+                viewTitleEl.textContent = `قسم: ${selectedCategory}`;
+            } else {
+                viewTitleEl.textContent = `نتائج البحث عن: "${searchQuery}"`;
+            }
+
+            if (totalVisibleItems === 0) {
+                container.innerHTML = "";
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                container.innerHTML = sectionsHTML;
+            }
+        }
+
+        const modal = document.getElementById('article-modal');
+
+        function openNewsModal(newsNum) {
+            const item = flatNewsList.find(n => n.num === newsNum);
+            if (!item) return;
+
+            stopSpeech();
+            activeModalItem = item;
+
+            document.getElementById('modal-section-badge').textContent = `${item.sectionOrder}: ${item.category}`;
+            document.getElementById('modal-number-badge').textContent = `خبر رقم #${item.num}`;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-body').textContent = item.body;
+            document.getElementById('copy-btn-label').textContent = "نسخ نص الخبر";
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            stopSpeech();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeArticleModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeArticleModal();
+            }
+        });
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            isRadioPlaying = false;
+            updateSpeechUI(false);
+        }
+
+        function updateSpeechUI(playing) {
+            const modalIcon = document.getElementById('modal-tts-icon');
+            const modalStatus = document.getElementById('modal-tts-status');
+            const waveInd = document.getElementById('modal-wave-indicator');
+            const headerBtnText = document.getElementById('radio-btn-text');
+            const headerBtnIcon = document.getElementById('radio-btn-icon');
+
+            if (playing) {
+                if (modalIcon) modalIcon.className = 'fa-solid fa-stop';
+                if (modalStatus) modalStatus.textContent = 'جاري البث الصوتي للخبر عبر إذاعة الموج...';
+                if (waveInd) {
+                    waveInd.classList.remove('hidden');
+                    waveInd.classList.add('flex');
+                }
+                headerBtnText.textContent = 'إيقاف البث الصوتي لإذاعة الموج';
+                headerBtnIcon.className = 'fa-solid fa-circle-stop animate-pulse';
+            } else {
+                if (modalIcon) modalIcon.className = 'fa-solid fa-play';
+                if (modalStatus) modalStatus.textContent = 'اضغط للاستماع إلى نص الخبر بصوت الإذاعة';
+                if (waveInd) {
+                    waveInd.classList.add('hidden');
+                    waveInd.classList.remove('flex');
+                }
+                headerBtnText.textContent = 'استمع لموجز إذاعة الموج الصوتي';
+                headerBtnIcon.className = 'fa-solid fa-radio';
+            }
+        }
+
+        function toggleModalSpeech() {
+            if (!activeModalItem) return;
+            if (isRadioPlaying) {
+                stopSpeech();
+                return;
+            }
+            speakArabicText(`${activeModalItem.category}. ${activeModalItem.title}. ${activeModalItem.body}`);
+        }
+
+        function toggleRadioBroadcast() {
+            if (isRadioPlaying) {
+                stopSpeech();
+                return;
+            }
+            const headlines = flatNewsList.slice(0, 7).map(n => `${n.category}: ${n.title}`).join('. ');
+            speakArabicText(`أهلاً بكم في إذاعة وصحيفة الموج من كندا. إليكم أبرز عناوين النشرة الدولية ليوم الثلاثاء الخامس عشر من ديسمبر 2026: ${headlines}`);
+        }
+
+        function speakEditorial() {
+            if (isRadioPlaying) {
+                stopSpeech();
+                return;
+            }
+            speakArabicText(`افتتاحية اليوم: كندا في قلب مجموعة العشرين. تأتي مشاركة كندا في قمة مجموعة العشرين بميامي بقيادة رئيس الوزراء مارك كارني، وسط تحولات اقتصادية وسياسية متسارعة، تسعى خلالها أوتاوا إلى تعزيز حضورها الدولي وتنويع شراكاتها التجارية، في ظل التوترات التجارية مع الولايات المتحدة. وتتصدر ملفات التجارة والطاقة والذكاء الاصطناعي أجندة القمة، بالتزامن مع استمرار الحرب في أوكرانيا وتصاعد التوترات الدولية. وفي هذه النشرة، نبدأ بأبرز أخبار كندا ومشاركتها في القمة، ثم نتابع أهم التطورات الدولية والاقتصادية والرياضية. صحيفة الموج.. نرصد الحدث ونربط الصورة بالسياق.`);
+        }
+
+        function speakInternationalFile() {
+            if (isRadioPlaying) {
+                stopSpeech();
+                return;
+            }
+            speakArabicText(`الملف الدولي اليوم: قمة العشرين واختبار توازن القوى. تتجاوز أهمية قمة مجموعة العشرين في ميامي جدول أعمالها الاقتصادي؛ فهي تكشف عن تباينات واضحة بين القوى الكبرى بشأن التجارة والطاقة والحرب في أوكرانيا ومستقبل الذكاء الاصطناعي. الخلاصة: العالم أمام مرحلة تتداخل فيها المنافسة التجارية مع الحسابات السياسية والأمنية، وكندا تحاول تثبيت موقعها كشريك دولي مستقل، لا يقتصر دوره على علاقته التقليدية بالولايات المتحدة.`);
+        }
+
+        function speakArabicText(text) {
+            if (!('speechSynthesis' in window)) {
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ar-SA';
+            utterance.rate = 0.98;
+
+            utterance.onstart = () => {
+                isRadioPlaying = true;
+                updateSpeechUI(true);
+            };
+            utterance.onend = () => {
+                isRadioPlaying = false;
+                updateSpeechUI(false);
+            };
+            utterance.onerror = () => {
+                isRadioPlaying = false;
+                updateSpeechUI(false);
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function copyModalNews() {
+            if (!activeModalItem) return;
+            const fullText = `🔴 ${activeModalItem.num}. ${activeModalItem.title}\n${activeModalItem.body}\n\n— صحيفة الموج | AL-MAWJ PRESS (النشرة الدولية – الثلاثاء 15 ديسمبر 2026)`;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = fullText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('copy-btn-label').textContent = "تم نسخ الخبر بنجاح!";
+            } catch (err) {
+                console.error(err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategoryButtons();
+            renderNewsContent();
+        });
+    </script>
+</body>
+</html>
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
